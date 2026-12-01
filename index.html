@@ -797,7 +797,18 @@ html.pin-ok #pinbar{display:flex}
  function abas(id,cb){var bs=document.querySelectorAll('#'+id+' button');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');cb(b.getAttribute('data-g'))}})}
  document.querySelectorAll('#nh-ini .nh-tabs button').forEach(function(b,i,all){b.onclick=function(){all.forEach(function(x){x.classList.remove('on')});b.classList.add('on');g=b.getAttribute('data-g');pinta()}});
  var BAL=['Quem segura?','Tá voando!','Vem buscar o topo!','Faltou gás?','Bora virar!','A Águia acordou!'];
- function vivo(){fetch('vivo.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(V){
+ /* 01/12 (Ramon): venda de hoje pelo caminho do Jarbas: robô de 30 em 30 min → servidor do Jarbas → ação "natal" */
+ var API='https://script.google.com/macros/s/AKfycby74n9FlCpQT8VFXmgCVWh5Dy8xGg5o9h7xd3cp4pzFRPvkl-RRzQTba8nGwvLXcgsM/exec',REGL={Ramon:'R',Tuanne:'T',Mandu:'M'},ULT=null;
+ function pegaVivo(){return fetch(API,{method:'POST',body:JSON.stringify({acao:'natal'})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+   var P=j&&j.parcial;if(!P||!P.lojas)throw 0;var ls=[];
+   (typeof LOJAS!=='undefined'?LOJAS:[]).forEach(function(l){var x=P.lojas[l.c];if(x)ls.push({c:l.c,nome:l.n+' '+l.num,reg:REGL[l.reg]||String(l.reg||'').charAt(0),venda:x.v,at:x.at,u:x.u})});
+   ULT={atualizado:P.hora,lojas:ls};minhaLoja();return ULT})}
+ /* gerente: a venda de hoje da loja dela aparece na barra do PIN */
+ function minhaLoja(){var c=document.documentElement.dataset.minhaLoja,b=document.getElementById('pinbar');if(!c||!b)return;if(!ULT){pegaVivo().catch(function(){});return}
+   var x=ULT.lojas.filter(function(l){return l.c===c})[0],s=document.getElementById('pb-hoje');
+   if(!s){s=document.createElement('span');s.id='pb-hoje';s.style.cssText='flex-basis:100%;order:9;font-size:13px;color:#cfc3ac';b.appendChild(s)}
+   s.innerHTML=x?'Venda de hoje: <b>'+rs(x.venda)+'</b> · '+x.at+' atendimentos · atualizado às '+ULT.atualizado:''}
+ function vivo(){pegaVivo().then(function(V){
    $('nh-at').textContent='Atualizado às '+V.atualizado;var ls=(V.lojas||[]).filter(function(l){return gv==='*'||l.reg===gv}).sort(function(a,b){return b.venda-a.venda});
    $('nh-hojesub').textContent='atualizado às '+V.atualizado;
    if(!ls.length){$('nh-rank').innerHTML='<div class="nh-vazio">Ainda sem vendas hoje.</div>';return}
@@ -809,8 +820,10 @@ html.pin-ok #pinbar{display:flex}
  $('nh-voltaini').onclick=function(){$('nh-vivo').classList.remove('on');$('nh-ini').style.display='';pinta()};
  $('nh-full').onclick=function(){nh.classList.add('off');$('nh-volta').style.display='block';scrollTo(0,0)};
  $('nh-volta').onclick=function(){nh.classList.remove('off');this.style.display='none';pinta()};
- setInterval(function(){if($('nh-vivo').classList.contains('on'))vivo()},5*60*1000);
- fetch('vivo.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(V){if(V)$('nh-hojesub').textContent='atualizado às '+V.atualizado}).catch(function(){});
+ setInterval(function(){if($('nh-vivo').classList.contains('on'))vivo();else pegaVivo().then(function(V){$('nh-hojesub').textContent='atualizado às '+V.atualizado}).catch(function(){})},5*60*1000);
+ pegaVivo().then(function(V){$('nh-hojesub').textContent='atualizado às '+V.atualizado}).catch(function(){});
+ document.addEventListener('click',function(e){if(e.target.closest('#pinf button,[data-pin]'))setTimeout(minhaLoja,300)});
+ document.addEventListener('submit',function(){setTimeout(minhaLoja,300)});
  pinta();
 })();
 </script>
