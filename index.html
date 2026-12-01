@@ -717,185 +717,257 @@ html.pin-ok #pinbar{display:flex}
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',inicia):inicia();
 })();
 </script>
-<!--PIN-GERENTE-FIM--><div id="instalar"></div><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script><!-- TELA INICIAL Natal das Águias - início (dados vêm do publicar_site_natal.py) -->
+<!--PIN-GERENTE-FIM--><div id="instalar"></div><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script><!-- APP Natal das Águias v2 (01/12/2026, pedido do Ramon): tela inicial por regional, rede + loja, colocações, quadrados das lojas,
+     barra fixa Rede/Ramon/Mandu/Tuanne, atalhos Ranking lojas / Vendedores / Corrida. Dados: injetados pelo publicar_site_natal.py
+     e, ao vivo, o servidor do Jarbas (ações "natal" e "natalVend"). Substitui home.html + corridas.html. -->
 <style>
-#nh{position:fixed;inset:0;z-index:9000;overflow-y:auto;overflow-x:hidden;background:radial-gradient(120% 60% at 50% 0,#1a1408 0,#07080a 60%);color:#f6efe2;font-family:"Inter",system-ui,sans-serif;padding:calc(64px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-#nh *{box-sizing:border-box}
+.bottom,#nh-volta,#nc-bar{display:none!important}
+body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
+#nh{position:fixed;inset:0;z-index:9000;overflow-y:auto;overflow-x:hidden;background:radial-gradient(120% 55% at 50% 0,#1d1508 0,#07080a 62%);color:#f6efe2;
+ font-family:"Inter",system-ui,sans-serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(150px + env(safe-area-inset-bottom))}
 #nh.off{display:none}
-.nh-tag{font:700 15px "Rajdhani","Segoe UI",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e0393e}
-.nh-t{font:700 34px/1.05 "Rajdhani","Segoe UI",sans-serif;text-transform:uppercase;margin:4px 0 2px}
-.nh-sub{font-size:17px;color:#b9ad97;margin-bottom:18px}
-.nh-ring{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:0 auto 6px}
-.nh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.nh-ring .bg{stroke:#22262c}.nh-ring .fg{stroke:#f2b544;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.9,.3,1);filter:drop-shadow(0 0 8px rgba(242,181,68,.55))}
-.nh-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.nh-pct{font:700 64px/1 "Rajdhani","Segoe UI",sans-serif;color:#ffd77a}
-.nh-lb{font-size:17px;color:#cfc6b4;margin-top:4px}
-.nh-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.nh-k{background:#111317;border:1px solid #2a2d32;border-radius:18px;padding:14px}
-.nh-k .l{font-size:15px;color:#b9ad97}.nh-k .v{font:700 30px/1.1 "Rajdhani","Segoe UI",sans-serif;margin-top:4px;word-break:break-word}
-.nh-k.full{grid-column:1/-1;display:flex;align-items:center;gap:14px}
-.nh-sss{font:700 40px/1 "Rajdhani","Segoe UI",sans-serif}
-.nh-up{color:#43d17a}.nh-dn{color:#ff6b6b}
-.nh-bar{flex:1;height:14px;border-radius:9px;background:#22262c;overflow:hidden}.nh-bar i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.6s cubic-bezier(.2,.9,.3,1)}
-.nh-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
-.nh-tabs button{min-height:52px;border-radius:14px;border:1.5px solid #3a3220;background:#15171b;color:#f6efe2;font:700 16px "Inter",system-ui,sans-serif}
-.nh-tabs button.on{background:#f2b544;color:#07080a;border-color:#f2b544}
-.nh-hoje{display:block;width:100%;min-height:72px;border:0;border-radius:20px;background:linear-gradient(90deg,#e0393e,#f2b544);color:#07080a;font:700 26px "Rajdhani","Segoe UI",sans-serif;letter-spacing:1px;text-transform:uppercase;box-shadow:0 8px 30px rgba(224,57,62,.35);animation:nh-pulse 2s ease-in-out infinite}
-.nh-hoje small{display:block;font:600 14px "Inter",sans-serif;letter-spacing:0;text-transform:none;opacity:.8}
-.nh-full{display:block;width:100%;margin-top:12px;min-height:52px;border-radius:16px;border:1.5px solid #f2b544;background:none;color:#ffd77a;font:700 18px "Inter",sans-serif}
-#nh-volta{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:8999;min-height:52px;padding:0 18px;border-radius:999px;border:1.5px solid #f2b544;background:rgba(7,8,10,.9);color:#ffd77a;font:700 17px "Inter",sans-serif;display:none}
-#nh-vivo{display:none}#nh-vivo.on{display:block}
-.nh-at{font-size:16px;color:#b9ad97;margin:4px 0 12px}
-.nh-r{display:flex;align-items:center;gap:10px;background:#111317;border:1px solid #2a2d32;border-radius:16px;padding:12px 14px;margin-bottom:8px;position:relative;animation:nh-in .35s ease both}
-.nh-r .p{font:700 26px "Rajdhani",sans-serif;width:34px;color:#ffd77a}.nh-r .n{flex:1;font-size:17px;font-weight:600;min-width:0}.nh-r .s{font:700 22px "Rajdhani",sans-serif}
-.nh-balao{display:block;font-size:14px;color:#07080a;background:#ffd77a;border-radius:12px;padding:4px 10px;margin-top:6px;width:max-content;max-width:100%;font-weight:600}
-.nh-vazio{text-align:center;font-size:19px;color:#cfc6b4;padding:30px 10px}
-@keyframes nh-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
-@keyframes nh-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#nh *{animation:none!important;transition:none!important}}
+#nh *,#na-sh *{box-sizing:border-box}
+.na-tag{font:700 14px "Rajdhani","Segoe UI",sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#e0393e;display:flex;align-items:center;gap:8px}
+.na-tag i{width:8px;height:8px;border-radius:50%;background:#e0393e;box-shadow:0 0 10px #e0393e;animation:na-pisca 1.6s infinite}
+.na-t{font:700 34px/1.02 "Rajdhani","Segoe UI",sans-serif;text-transform:uppercase;margin:6px 0 2px;background:linear-gradient(180deg,#ffe9b0,#f2b544 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.na-sub{font-size:15px;color:#b9ad97;margin-bottom:14px}
+.na-rings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.na-rc{background:linear-gradient(180deg,#16130e,#0d0c0a);border:1px solid rgba(242,181,68,.25);border-radius:20px;padding:12px 8px 12px;text-align:center;position:relative;overflow:hidden}
+.na-rc.eu{border-color:#f2b544;box-shadow:0 0 0 1px rgba(242,181,68,.35),0 10px 30px rgba(242,181,68,.12)}
+.na-rc .l{font-size:13.5px;color:#cfc3ac;font-weight:600;min-height:34px;display:flex;align-items:center;justify-content:center;line-height:1.2}
+.na-ring{position:relative;width:min(38vw,150px);aspect-ratio:1;margin:4px auto 2px}
+.na-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.na-ring .bg{stroke:#2a2620}.na-ring .fg{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1);stroke-linecap:round}
+.na-ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.na-ring .pc{font:700 clamp(26px,8vw,36px)/1 "Rajdhani",sans-serif;color:#fff}
+.na-ring .lb{font-size:11.5px;color:#b9ad97;margin-top:2px}
+.na-rc .vv{font-size:13px;color:#cfc3ac}
+.na-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.na-cc{background:#121110;border:1px solid #2c2820;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.na-cc .n{font:700 36px/1 "Rajdhani",sans-serif;color:#ffd77a}.na-cc .t{font-size:13.5px;color:#cfc3ac;line-height:1.25}.na-cc .t b{color:#fff;display:block;font-size:15px}
+.na-btn{display:block;width:100%;min-height:64px;border:0;border-radius:18px;margin-bottom:10px;font:700 22px "Rajdhani","Segoe UI",sans-serif;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+.na-btn small{display:block;font:500 13px "Inter",sans-serif;letter-spacing:0;text-transform:none;opacity:.85}
+.na-btn.ouro{background:linear-gradient(90deg,#e0393e,#f2b544);color:#160f05;box-shadow:0 8px 26px rgba(224,57,62,.3);animation:na-pulse 2.2s ease-in-out infinite}
+.na-btn.esc{background:#15171b;border:1.5px solid #3a3220;color:#f6efe2}
+.na-gh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:18px 0 8px}
+.na-gh h3{margin:0;font:700 22px/1.05 "Rajdhani",sans-serif;text-transform:uppercase}.na-gh h3 small{display:block;font:500 13px "Inter",sans-serif;color:#b9ad97;text-transform:none;margin-top:3px}
+.na-gh .pc{font:700 28px/1 "Rajdhani",sans-serif}
+.na-gbar{height:6px;border-radius:9px;background:#2a2620;overflow:hidden;margin-bottom:12px}.na-gbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#e0393e,#f2b544,#2fbf71);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.na-tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.na-ti{position:relative;text-align:left;border:1.5px solid #2c2820;background:#111110;color:#f6efe2;border-radius:16px;padding:11px 11px 10px;cursor:pointer;min-height:108px;font-family:inherit;animation:na-in .35s ease both;overflow:hidden}
+.na-ti::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.na-ti.eu{border-color:#f2b544;background:#1b1710}
+.na-ti .n{font-size:14px;font-weight:700;line-height:1.2;min-height:34px}.na-ti .n b{color:#b9ad97;font-weight:600}
+.na-ti .p{font:700 30px/1 "Rajdhani",sans-serif;color:var(--c);margin:6px 0 4px}
+.na-ti .v{font-size:12px;color:#b9ad97;line-height:1.35}
+.na-ti .bar{height:4px;border-radius:9px;background:#2a2620;margin-top:7px;overflow:hidden}.na-ti .bar i{display:block;height:100%;background:var(--c)}
+.na-ti .rk{position:absolute;right:9px;top:8px;font:700 15px "Rajdhani",sans-serif;color:#8f8471}
+.na-full{display:block;margin:16px auto 0;background:none;border:1px solid #3a3220;color:#cfc3ac;border-radius:999px;padding:10px 18px;font:600 14px "Inter",sans-serif}
+/* barras fixas */
+#na-bar{position:fixed;left:0;right:0;bottom:0;z-index:9700;background:rgba(7,8,10,.96);border-top:1px solid #2a2d32;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ padding:8px 10px calc(8px + env(safe-area-inset-bottom));font-family:"Inter",system-ui,sans-serif}
+#na-bar .at{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:7px}
+#na-bar .at button{min-height:44px;border-radius:12px;border:1.5px solid #3a3220;background:#15171b;color:#f6efe2;font:700 14px "Inter",sans-serif;padding:0 4px}
+#na-bar .at button.on{background:#2a2112;border-color:#f2b544;color:#ffd77a}
+#na-bar .rg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#na-bar .rg button{min-height:46px;border-radius:12px;border:0;background:#121316;color:#cfc3ac;font:700 16px "Rajdhani","Segoe UI",sans-serif;letter-spacing:.6px;text-transform:uppercase}
+#na-bar .rg button.on{background:linear-gradient(180deg,#f2b544,#d69a2c);color:#160f05}
+#na-voltar{position:fixed;left:12px;top:calc(10px + env(safe-area-inset-top));z-index:9690;display:none;border:1.5px solid #f2b544;background:rgba(7,8,10,.92);color:#ffd77a;border-radius:999px;
+ padding:10px 16px;font:700 15px "Inter",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#na-voltar.on{display:block}
+/* folhas (rankings / corrida / venda de hoje) */
+#na-sh{position:fixed;inset:0;z-index:9550;display:none;overflow-y:auto;overflow-x:hidden;background:radial-gradient(120% 55% at 50% 0,#1d1508 0,#07080a 62%);color:#f6efe2;
+ font-family:"Inter",system-ui,sans-serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(150px + env(safe-area-inset-bottom))}
+#na-sh.on{display:block}
+.na-x{display:inline-block;margin:0 0 10px;z-index:2;border:1.5px solid #3a3220;background:#15171b;color:#f6efe2;border-radius:999px;padding:8px 14px;font:700 14px "Inter",sans-serif}
+.na-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.na-chips button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #3a3220;background:#15171b;color:#f6efe2;font:700 15px "Inter",sans-serif;flex:1}
+.na-chips button.on{background:#f2b544;color:#07080a;border-color:#f2b544}
+.na-r{display:flex;align-items:center;gap:10px;background:#111317;border:1px solid #2a2d32;border-radius:16px;padding:11px 13px;margin-bottom:7px;animation:na-in .3s ease both}
+.na-r.eu{border:2px solid #f2b544;background:#1b1810}
+.na-r .p{font:700 24px "Rajdhani",sans-serif;width:38px;color:#ffd77a;flex:none}
+.na-r .n{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.25}.na-r .n small{display:block;font-size:13px;color:#b9ad97;font-weight:500}
+.na-r .s{font:700 22px "Rajdhani",sans-serif;flex:none;text-align:right}.na-r .s small{display:block;font:500 12px "Inter",sans-serif;color:#b9ad97}
+.na-ok{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:700;color:#07080a;background:#43d17a;border-radius:9px;padding:1px 7px}
+.na-vz{text-align:center;font-size:17px;color:#cfc6b4;padding:22px 10px;line-height:1.5}
+.na-grp{margin:18px 0 10px;border-radius:18px;overflow:hidden;border:1px solid rgba(242,181,68,.35)}
+.na-grp .hd{padding:12px 14px;background:linear-gradient(110deg,#8f0f14,#c0161d 60%,#a40d12);color:#fff}
+.na-grp .hd .k{font:600 11.5px "Inter",sans-serif;letter-spacing:1.6px;text-transform:uppercase;opacity:.9}
+.na-grp .hd .g{font:700 24px/1.05 "Rajdhani",sans-serif;text-transform:uppercase;margin-top:2px}.na-grp .hd .g span{color:#e8c48a}
+.na-grp .pr{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#d3ad7b;color:#3b0507}
+.na-grp .pr b{font:700 26px/1 "Rajdhani",sans-serif;white-space:nowrap}.na-grp .pr small{font-size:13px;line-height:1.25;font-weight:600}
+.na-grp .ls{padding:10px 10px 4px;background:#0d0c0b}
+.na-vc{background:#121110;border:1px solid #2c2820;border-radius:18px;padding:14px;margin:0 0 16px;color:#f6efe2;font-family:"Inter",sans-serif}
+.na-vc h3{margin:0 0 4px;font:700 20px "Rajdhani",sans-serif;text-transform:uppercase}
+@keyframes na-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@keyframes na-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes na-pisca{50%{opacity:.25}}
+@media (min-width:821px){#nh,#na-sh{padding-left:max(16px,calc(50vw - 330px));padding-right:max(16px,calc(50vw - 330px))}.na-tiles{grid-template-columns:repeat(3,1fr)}
+ #na-bar .at,#na-bar .rg{max-width:660px;margin-left:auto;margin-right:auto}}
+@media (prefers-reduced-motion:reduce){#nh *,#na-sh *{animation:none!important;transition:none!important}}
 </style>
 <div id="nh">
- <div id="nh-ini">
-  <div class="nh-tag">Natal das Águias</div>
-  <div class="nh-t" id="nh-nome">Regional Ramon</div>
-  <div class="nh-sub" id="nh-lojas"></div>
-  <div class="nh-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="12"/><circle class="fg" id="nh-arc" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
-   <div class="nh-c"><div class="nh-pct" id="nh-pct">0%</div><div class="nh-lb">da meta do mês</div></div></div>
-  <div class="nh-cards">
-   <div class="nh-k"><div class="l">Vendido</div><div class="v" id="nh-v">R$ 0</div></div>
-   <div class="nh-k"><div class="l">Meta do mês</div><div class="v" id="nh-m">R$ 0</div></div>
-   <div class="nh-k full" id="nh-sssbox"><div><div class="l" style="font-size:15px;color:#b9ad97">SSS vs 2025</div><div class="nh-sss" id="nh-sss">0%</div></div><div class="nh-bar"><i id="nh-sssbar"></i></div></div>
-  </div>
-  <div class="nh-tabs"><button data-g="R" class="on">Ramon</button><button data-g="T">Tuanne</button><button data-g="M">Mandu</button><button data-g="*">Rede</button></div>
-  <button class="nh-hoje" id="nh-hojebtn">Venda de hoje<small id="nh-hojesub">ao vivo</small></button>
-  <button class="nh-full" id="nh-full">Painel completo</button>
- </div>
- <div id="nh-vivo">
-  <div class="nh-tag">Ao vivo</div><div class="nh-t">Venda de hoje</div>
-  <div class="nh-at" id="nh-at"></div>
-  <div class="nh-tabs" id="nh-vtabs"><button data-g="R" class="on">Ramon</button><button data-g="T">Tuanne</button><button data-g="M">Mandu</button><button data-g="*">Rede</button></div>
-  <div id="nh-rank"></div>
-  <button class="nh-full" id="nh-voltaini">Voltar</button>
- </div>
+ <div class="na-tag"><i></i>Natal das Águias</div>
+ <div class="na-t" id="na-tit">Regional Ramon</div>
+ <div class="na-sub" id="na-sub"></div>
+ <div class="na-rings" id="na-rings"></div>
+ <div class="na-col" id="na-col"></div>
+ <button class="na-btn ouro" id="na-hoje">Venda de hoje · lojas<small id="na-hojesub">ao vivo</small></button>
+ <button class="na-btn esc" id="na-vhoje">Vendedores de hoje<small id="na-vhojesub">quem mais vendeu hoje</small></button>
+ <div class="na-gh"><h3 id="na-gt">Lojas<small id="na-gs"></small></h3><div class="pc" id="na-gp"></div></div>
+ <div class="na-gbar"><i id="na-gb"></i></div>
+ <div class="na-tiles" id="na-tiles"></div>
+ <button class="na-full" id="na-full">Abrir o painel completo</button>
 </div>
-<button id="nh-volta">Início</button>
+<div id="na-sh"></div>
+<button id="na-voltar">‹ Início</button>
+<div id="na-bar">
+ <div class="at"><button data-sh="lojas">🏆 Ranking lojas</button><button data-sh="vend">👥 Vendedores</button><button data-sh="cor">🏁 Corrida</button></div>
+ <div class="rg"><button data-g="*">Rede</button><button data-g="R" class="on">Ramon</button><button data-g="M">Mandu</button><button data-g="T">Tuanne</button></div>
+</div>
 <script>
 (function(){
- var D={"lojas": [{"g": "M", "v": 0, "m": 1650000, "b": 0}, {"g": "T", "v": 0, "m": 1000000, "b": 0}, {"g": "T", "v": 0, "m": 1000000, "b": 0}, {"g": "M", "v": 0, "m": 750000, "b": 0}, {"g": "R", "v": 0, "m": 660000, "b": 0}, {"g": "T", "v": 0, "m": 830000, "b": 0}, {"g": "R", "v": 0, "m": 930000, "b": 0}, {"g": "R", "v": 0, "m": 700000, "b": 0}, {"g": "T", "v": 0, "m": 750000, "b": 0}, {"g": "T", "v": 0, "m": 460000, "b": 0}, {"g": "T", "v": 0, "m": 715000, "b": 0}, {"g": "R", "v": 0, "m": 600000, "b": 0}, {"g": "M", "v": 0, "m": 470000, "b": 0}, {"g": "R", "v": 0, "m": 590000, "b": 0}, {"g": "R", "v": 0, "m": 590000, "b": 0}, {"g": "R", "v": 0, "m": 350000, "b": 0}, {"g": "R", "v": 0, "m": 400000, "b": 0}, {"g": "T", "v": 0, "m": 420000, "b": 0}, {"g": "T", "v": 0, "m": 520000, "b": 0}, {"g": "T", "v": 0, "m": 430000, "b": 0}, {"g": "T", "v": 0, "m": 430000, "b": 0}, {"g": "R", "v": 0, "m": 410000, "b": 0}, {"g": "T", "v": 0, "m": 390000, "b": 0}, {"g": "R", "v": 0, "m": 370000, "b": 0}, {"g": "T", "v": 0, "m": 365000, "b": 0}, {"g": "T", "v": 0, "m": 615000, "b": 0}, {"g": "T", "v": 0, "m": 370000, "b": 0}, {"g": "R", "v": 0, "m": 220000, "b": 0}, {"g": "R", "v": 0, "m": 340000, "b": 0}, {"g": "R", "v": 0, "m": 230000, "b": 0}, {"g": "T", "v": 0, "m": 340000, "b": 0}, {"g": "R", "v": 0, "m": 350000, "b": 0}, {"g": "T", "v": 0, "m": 255000, "b": 0}, {"g": "M", "v": 0, "m": 430000, "b": 0}, {"g": "T", "v": 0, "m": 270000, "b": 0}, {"g": "R", "v": 0, "m": 260000, "b": 0}, {"g": "R", "v": 0, "m": 260000, "b": 0}, {"g": "T", "v": 0, "m": 250000, "b": 0}, {"g": "R", "v": 0, "m": 230000, "b": 0}, {"g": "R", "v": 0, "m": 200000, "b": 0}]},g='R',gv='R',nh=document.getElementById('nh'),$=function(i){return document.getElementById(i)};
- var NOME={R:'Regional Ramon',T:'Regional Tuanne',M:'Regional Mandu','*':'Rede'};
- function rs(v){return 'R$ '+(v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':v>=1e3?Math.round(v/1e3).toLocaleString('pt-BR')+' mil':Math.round(v).toLocaleString('pt-BR'))}
- function conta(el,ate,fmt){var t0=null,de=0;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=fmt(de+(ate-de)*k);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
- function soma(gr){var v=0,m=0,a=0,b=0,n=0;D.lojas.forEach(function(l){if(gr!=='*'&&l.g!==gr)return;n++;v+=l.v;m+=l.m;if(l.b>0){a+=l.v;b+=l.b}});return{v:v,m:m,sss:b>0?a/b-1:null,n:n}}
- function pinta(){var s=soma(g);$('nh-nome').textContent=NOME[g];$('nh-lojas').textContent=s.n+' lojas · dezembro';
-  var p=s.m?s.v/s.m:0;$('nh-arc').style.strokeDashoffset=326.7;setTimeout(function(){$('nh-arc').style.strokeDashoffset=326.7*(1-Math.min(p,1))},60);
-  conta($('nh-pct'),p*100,function(x){return x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'});
-  conta($('nh-v'),s.v,rs);$('nh-m').textContent=rs(s.m);
-  var bx=$('nh-sssbox');if(s.sss===null){bx.style.display='none'}else{bx.style.display='';var e=$('nh-sss');e.className='nh-sss '+(s.sss>=0?'nh-up':'nh-dn');
-   conta(e,s.sss*100,function(x){return (x>=0?'+':'')+x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'});
-   var bar=$('nh-sssbar');bar.style.background=s.sss>=0?'#43d17a':'#ff6b6b';bar.style.width='0';setTimeout(function(){bar.style.width=Math.min(100,Math.abs(s.sss)*200)+'%'},60)}}
- function abas(id,cb){var bs=document.querySelectorAll('#'+id+' button');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');cb(b.getAttribute('data-g'))}})}
- document.querySelectorAll('#nh-ini .nh-tabs button').forEach(function(b,i,all){b.onclick=function(){all.forEach(function(x){x.classList.remove('on')});b.classList.add('on');g=b.getAttribute('data-g');pinta()}});
- var BAL=['Quem segura?','Tá voando!','Vem buscar o topo!','Faltou gás?','Bora virar!','A Águia acordou!'];
- /* 01/12 (Ramon): venda de hoje pelo caminho do Jarbas: robô de 30 em 30 min → servidor do Jarbas → ação "natal" */
- var API='https://script.google.com/macros/s/AKfycby74n9FlCpQT8VFXmgCVWh5Dy8xGg5o9h7xd3cp4pzFRPvkl-RRzQTba8nGwvLXcgsM/exec',REGL={Ramon:'R',Tuanne:'T',Mandu:'M'},ULT=null;
- function pegaVivo(){return fetch(API,{method:'POST',body:JSON.stringify({acao:'natal'})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-   var P=j&&j.parcial;if(!P||!P.lojas)throw 0;var ls=[];
-   (typeof LOJAS!=='undefined'?LOJAS:[]).forEach(function(l){var x=P.lojas[l.c];if(x)ls.push({c:l.c,nome:l.n+' '+l.num,reg:REGL[l.reg]||String(l.reg||'').charAt(0),venda:x.v,at:x.at,u:x.u})});
-   ULT={atualizado:P.hora,lojas:ls};minhaLoja();return ULT})}
- /* gerente: a venda de hoje da loja dela aparece na barra do PIN */
- function minhaLoja(){var c=document.documentElement.dataset.minhaLoja,b=document.getElementById('pinbar');if(!c||!b)return;if(!ULT){pegaVivo().catch(function(){});return}
-   var x=ULT.lojas.filter(function(l){return l.c===c})[0],s=document.getElementById('pb-hoje');
-   if(!s){s=document.createElement('span');s.id='pb-hoje';s.style.cssText='flex-basis:100%;order:9;font-size:13px;color:#cfc3ac';b.appendChild(s)}
-   s.innerHTML=x?'Venda de hoje: <b>R$ '+Math.round(x.venda).toLocaleString('pt-BR')+'</b> · '+x.at+' atendimentos · atualizado às '+ULT.atualizado:''}
- function vivo(){pegaVivo().then(function(V){
-   $('nh-at').textContent='Atualizado às '+V.atualizado;var ls=(V.lojas||[]).filter(function(l){return gv==='*'||l.reg===gv}).sort(function(a,b){return b.venda-a.venda});
-   $('nh-hojesub').textContent='atualizado às '+V.atualizado;
-   if(!ls.length){$('nh-rank').innerHTML='<div class="nh-vazio">Ainda sem vendas hoje.</div>';return}
-   $('nh-rank').innerHTML=ls.map(function(l,i){var b=i===0?'Líder! Quem segura?':i===ls.length-1&&ls.length>2?BAL[3]:i<3?BAL[1]:i%4===0?BAL[(i/4|0)%BAL.length]:'';
-    return '<div class="nh-r" style="animation-delay:'+Math.min(i,12)*40+'ms"><div class="p">'+(i+1)+'º</div><div class="n">'+l.nome+(b?'<span class="nh-balao">'+b+'</span>':'')+'</div><div class="s">'+rs(l.venda)+'</div></div>'}).join('')
-  }).catch(function(){$('nh-at').textContent='';$('nh-rank').innerHTML='<div class="nh-vazio">A venda de hoje aparece aqui a partir das 10h.</div>'})}
- abas('nh-vtabs',function(x){gv=x;vivo()});
- $('nh-hojebtn').onclick=function(){$('nh-ini').style.display='none';$('nh-vivo').classList.add('on');nh.scrollTop=0;vivo()};
- $('nh-voltaini').onclick=function(){$('nh-vivo').classList.remove('on');$('nh-ini').style.display='';pinta()};
- $('nh-full').onclick=function(){nh.classList.add('off');$('nh-volta').style.display='block';scrollTo(0,0)};
- $('nh-volta').onclick=function(){nh.classList.remove('off');this.style.display='none';pinta()};
- setInterval(function(){if($('nh-vivo').classList.contains('on'))vivo();else pegaVivo().then(function(V){$('nh-hojesub').textContent='atualizado às '+V.atualizado}).catch(function(){})},5*60*1000);
- pegaVivo().then(function(V){$('nh-hojesub').textContent='atualizado às '+V.atualizado}).catch(function(){});
- document.addEventListener('click',function(e){if(e.target.closest('#pinf button,[data-pin]'))setTimeout(minhaLoja,300)});
- document.addEventListener('submit',function(){setTimeout(minhaLoja,300)});
- pinta();
+ var A={"atual": "30/11", "dia": 0, "vend": {}, "lojas": [{"c": "1172", "n": "Barra SH", "num": "72", "r": "M", "v": 0, "mm": 1650000, "mp": 0, "p": "P1", "md": [27060.0, 30525.0, 32010.0, 41580.0, 57090.0, 21120.0, 33990.0, 37290.0, 43725.0, 47355.0, 53790.0, 68475.0, 33330.0, 48510.0, 56430.0, 56595.0, 64515.0, 73755.0, 100320.0, 54615.0, 85800.0, 101970.0, 122595.0, 82170.0, 0, 45540.0, 23925.0, 40095.0, 49665.0, 68310.0, 47850.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1174", "n": "Norte SH", "num": "74", "r": "T", "v": 0, "mm": 1000000, "mp": 0, "p": "P1", "md": [16400.0, 18500.0, 19400.0, 25200.0, 34600.0, 12800.0, 20600.0, 22600.0, 26500.0, 28700.0, 32600.0, 41500.0, 20200.0, 29400.0, 34200.0, 34300.0, 39100.0, 44700.0, 60800.0, 33100.0, 52000.0, 61800.0, 74300.0, 49800.0, 0, 27600.0, 14500.0, 24300.0, 30100.0, 41400.0, 29000.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1181", "n": "Nova América SH", "num": "81", "r": "T", "v": 0, "mm": 1000000, "mp": 0, "p": "P1", "md": [16400.0, 18500.0, 19400.0, 25200.0, 34600.0, 12800.0, 20600.0, 22600.0, 26500.0, 28700.0, 32600.0, 41500.0, 20200.0, 29400.0, 34200.0, 34300.0, 39100.0, 44700.0, 60800.0, 33100.0, 52000.0, 61800.0, 74300.0, 49800.0, 0, 27600.0, 14500.0, 24300.0, 30100.0, 41400.0, 29000.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1190", "n": "Tijuca SH", "num": "90", "r": "M", "v": 0, "mm": 750000, "mp": 0, "p": "P1", "md": [12300.0, 13875.0, 14550.0, 18900.0, 25950.0, 9600.0, 15450.0, 16950.0, 19875.0, 21525.0, 24450.0, 31125.0, 15150.0, 22050.0, 25650.0, 25725.0, 29325.0, 33525.0, 45600.0, 24825.0, 39000.0, 46350.0, 55725.0, 37350.0, 0, 20700.0, 10875.0, 18225.0, 22575.0, 31050.0, 21750.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1163", "n": "Freguesia", "num": "63", "r": "R", "v": 0, "mm": 660000, "mp": 0, "p": "P1", "md": [10824.0, 12210.0, 12804.0, 16632.0, 22836.0, 8448.0, 13596.0, 14916.0, 17490.0, 18942.0, 21516.0, 27390.0, 13332.0, 19404.0, 22572.0, 22638.0, 25806.0, 29502.0, 40128.0, 21846.0, 34320.0, 40788.0, 49038.0, 32868.0, 0, 18216.0, 9570.0, 16038.0, 19866.0, 27324.0, 19140.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1138", "n": "Carioca SH", "num": "38", "r": "T", "v": 0, "mm": 830000, "mp": 0, "p": "P1", "md": [13612.0, 15355.0, 16102.0, 20916.0, 28718.0, 10624.0, 17098.0, 18758.0, 21995.0, 23821.0, 27058.0, 34445.0, 16766.0, 24402.0, 28386.0, 28469.0, 32453.0, 37101.0, 50464.0, 27473.0, 43160.0, 51294.0, 61669.0, 41334.0, 0, 22908.0, 12035.0, 20169.0, 24983.0, 34362.0, 24070.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1177", "n": "Niterói Plaza SH", "num": "77", "r": "R", "v": 0, "mm": 930000, "mp": 0, "p": "P1", "md": [15252.0, 17205.0, 18042.0, 23436.0, 32178.0, 11904.0, 19158.0, 21018.0, 24645.0, 26691.0, 30318.0, 38595.0, 18786.0, 27342.0, 31806.0, 31899.0, 36363.0, 41571.0, 56544.0, 30783.0, 48360.0, 57474.0, 69099.0, 46314.0, 0, 25668.0, 13485.0, 22599.0, 27993.0, 38502.0, 26970.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1187", "n": "Copacabana", "num": "87", "r": "R", "v": 0, "mm": 700000, "mp": 0, "p": "P1", "md": [11480.0, 12950.0, 13580.0, 17640.0, 24220.0, 8960.0, 14420.0, 15820.0, 18550.0, 20090.0, 22820.0, 29050.0, 14140.0, 20580.0, 23940.0, 24010.0, 27370.0, 31290.0, 42560.0, 23170.0, 36400.0, 43260.0, 52010.0, 34860.0, 0, 19320.0, 10150.0, 17010.0, 21070.0, 28980.0, 20300.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1156", "n": "Bangu SH", "num": "56", "r": "T", "v": 0, "mm": 750000, "mp": 0, "p": "P1", "md": [12300.0, 13875.0, 14550.0, 18900.0, 25950.0, 9600.0, 15450.0, 16950.0, 19875.0, 21525.0, 24450.0, 31125.0, 15150.0, 22050.0, 25650.0, 25725.0, 29325.0, 33525.0, 45600.0, 24825.0, 39000.0, 46350.0, 55725.0, 37350.0, 0, 20700.0, 10875.0, 18225.0, 22575.0, 31050.0, 21750.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1201", "n": "Outlet Caxias", "num": "01", "r": "T", "v": 0, "mm": 460000, "mp": 0, "p": "P2", "md": [7544.0, 8510.0, 8924.0, 11592.0, 15916.0, 5888.0, 9476.0, 10396.0, 12190.0, 13202.0, 14996.0, 19090.0, 9292.0, 13524.0, 15732.0, 15778.0, 17986.0, 20562.0, 27968.0, 15226.0, 23920.0, 28428.0, 34178.0, 22908.0, 0, 12696.0, 6670.0, 11178.0, 13846.0, 19044.0, 13340.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1143", "n": "Caxias", "num": "43", "r": "T", "v": 0, "mm": 715000, "mp": 0, "p": "P1", "md": [11726.0, 13227.5, 13871.0, 18018.0, 24739.0, 9152.0, 14729.0, 16159.0, 18947.5, 20520.5, 23309.0, 29672.5, 14443.0, 21021.0, 24453.0, 24524.5, 27956.5, 31960.5, 43472.0, 23666.5, 37180.0, 44187.0, 53124.5, 35607.0, 0, 19734.0, 10367.5, 17374.5, 21521.5, 29601.0, 20735.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1136", "n": "Icaraí", "num": "36", "r": "R", "v": 0, "mm": 600000, "mp": 0, "p": "P2", "md": [9840.0, 11100.0, 11640.0, 15120.0, 20760.0, 7680.0, 12360.0, 13560.0, 15900.0, 17220.0, 19560.0, 24900.0, 12120.0, 17640.0, 20520.0, 20580.0, 23460.0, 26820.0, 36480.0, 19860.0, 31200.0, 37080.0, 44580.0, 29880.0, 0, 16560.0, 8700.0, 14580.0, 18060.0, 24840.0, 17400.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1131", "n": "Taquara", "num": "31", "r": "M", "v": 0, "mm": 470000, "mp": 0, "p": "P2", "md": [7708.0, 8695.0, 9118.0, 11844.0, 16262.0, 6016.0, 9682.0, 10622.0, 12455.0, 13489.0, 15322.0, 19505.0, 9494.0, 13818.0, 16074.0, 16121.0, 18377.0, 21009.0, 28576.0, 15557.0, 24440.0, 29046.0, 34921.0, 23406.0, 0, 12972.0, 6815.0, 11421.0, 14147.0, 19458.0, 13630.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1116", "n": "Alcântara", "num": "16", "r": "R", "v": 0, "mm": 590000, "mp": 0, "p": "P2", "md": [9676.0, 10915.0, 11446.0, 14868.0, 20414.0, 7552.0, 12154.0, 13334.0, 15635.0, 16933.0, 19234.0, 24485.0, 11918.0, 17346.0, 20178.0, 20237.0, 23069.0, 26373.0, 35872.0, 19529.0, 30680.0, 36462.0, 43837.0, 29382.0, 0, 16284.0, 8555.0, 14337.0, 17759.0, 24426.0, 17110.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1184", "n": "Búzios", "num": "84", "r": "R", "v": 0, "mm": 590000, "mp": 0, "p": "P2", "md": [9676.0, 10915.0, 11446.0, 14868.0, 20414.0, 7552.0, 12154.0, 13334.0, 15635.0, 16933.0, 19234.0, 24485.0, 11918.0, 17346.0, 20178.0, 20237.0, 23069.0, 26373.0, 35872.0, 19529.0, 30680.0, 36462.0, 43837.0, 29382.0, 0, 16284.0, 8555.0, 14337.0, 17759.0, 24426.0, 17110.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1048", "n": "Shop Boulevard (MG)", "num": "48", "r": "R", "v": 0, "mm": 350000, "mp": 0, "p": "P3", "md": [5740.0, 6475.0, 6790.0, 8820.0, 12110.0, 4480.0, 7210.0, 7910.0, 9275.0, 10045.0, 11410.0, 14525.0, 7070.0, 10290.0, 11970.0, 12005.0, 13685.0, 15645.0, 21280.0, 11585.0, 18200.0, 21630.0, 26005.0, 17430.0, 0, 9660.0, 5075.0, 8505.0, 10535.0, 14490.0, 10150.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1108", "n": "Niterói", "num": "08", "r": "R", "v": 0, "mm": 400000, "mp": 0, "p": "P2", "md": [6560.0, 7400.0, 7760.0, 10080.0, 13840.0, 5120.0, 8240.0, 9040.0, 10600.0, 11480.0, 13040.0, 16600.0, 8080.0, 11760.0, 13680.0, 13720.0, 15640.0, 17880.0, 24320.0, 13240.0, 20800.0, 24720.0, 29720.0, 19920.0, 0, 11040.0, 5800.0, 9720.0, 12040.0, 16560.0, 11600.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1179", "n": "Madureira", "num": "79", "r": "T", "v": 0, "mm": 420000, "mp": 0, "p": "P2", "md": [6888.0, 7770.0, 8148.0, 10584.0, 14532.0, 5376.0, 8652.0, 9492.0, 11130.0, 12054.0, 13692.0, 17430.0, 8484.0, 12348.0, 14364.0, 14406.0, 16422.0, 18774.0, 25536.0, 13902.0, 21840.0, 25956.0, 31206.0, 20916.0, 0, 11592.0, 6090.0, 10206.0, 12642.0, 17388.0, 12180.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1122", "n": "Campo Grande", "num": "22", "r": "T", "v": 0, "mm": 520000, "mp": 0, "p": "P2", "md": [8528.0, 9620.0, 10088.0, 13104.0, 17992.0, 6656.0, 10712.0, 11752.0, 13780.0, 14924.0, 16952.0, 21580.0, 10504.0, 15288.0, 17784.0, 17836.0, 20332.0, 23244.0, 31616.0, 17212.0, 27040.0, 32136.0, 38636.0, 25896.0, 0, 14352.0, 7540.0, 12636.0, 15652.0, 21528.0, 15080.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1047", "n": "Nova Iguaçu", "num": "47", "r": "T", "v": 0, "mm": 430000, "mp": 0, "p": "P2", "md": [7052.0, 7955.0, 8342.0, 10836.0, 14878.0, 5504.0, 8858.0, 9718.0, 11395.0, 12341.0, 14018.0, 17845.0, 8686.0, 12642.0, 14706.0, 14749.0, 16813.0, 19221.0, 26144.0, 14233.0, 22360.0, 26574.0, 31949.0, 21414.0, 0, 11868.0, 6235.0, 10449.0, 12943.0, 17802.0, 12470.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1203", "n": "Américas SH", "num": "03", "r": "T", "v": 0, "mm": 430000, "mp": 0, "p": "P2", "md": [7052.0, 7955.0, 8342.0, 10836.0, 14878.0, 5504.0, 8858.0, 9718.0, 11395.0, 12341.0, 14018.0, 17845.0, 8686.0, 12642.0, 14706.0, 14749.0, 16813.0, 19221.0, 26144.0, 14233.0, 22360.0, 26574.0, 31949.0, 21414.0, 0, 11868.0, 6235.0, 10449.0, 12943.0, 17802.0, 12470.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1149", "n": "Iguatemi", "num": "49", "r": "R", "v": 0, "mm": 410000, "mp": 0, "p": "P2", "md": [6724.0, 7585.0, 7954.0, 10332.0, 14186.0, 5248.0, 8446.0, 9266.0, 10865.0, 11767.0, 13366.0, 17015.0, 8282.0, 12054.0, 14022.0, 14063.0, 16031.0, 18327.0, 24928.0, 13571.0, 21320.0, 25338.0, 30463.0, 20418.0, 0, 11316.0, 5945.0, 9963.0, 12341.0, 16974.0, 11890.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1113", "n": "São João", "num": "13", "r": "T", "v": 0, "mm": 390000, "mp": 0, "p": "P2", "md": [6396.0, 7215.0, 7566.0, 9828.0, 13494.0, 4992.0, 8034.0, 8814.0, 10335.0, 11193.0, 12714.0, 16185.0, 7878.0, 11466.0, 13338.0, 13377.0, 15249.0, 17433.0, 23712.0, 12909.0, 20280.0, 24102.0, 28977.0, 19422.0, 0, 10764.0, 5655.0, 9477.0, 11739.0, 16146.0, 11310.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1083", "n": "Campinas", "num": "83", "r": "R", "v": 0, "mm": 370000, "mp": 0, "p": "P3", "md": [6068.0, 6845.0, 7178.0, 9324.0, 12802.0, 4736.0, 7622.0, 8362.0, 9805.0, 10619.0, 12062.0, 15355.0, 7474.0, 10878.0, 12654.0, 12691.0, 14467.0, 16539.0, 22496.0, 12247.0, 19240.0, 22866.0, 27491.0, 18426.0, 0, 10212.0, 5365.0, 8991.0, 11137.0, 15318.0, 10730.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1169", "n": "Méier", "num": "69", "r": "T", "v": 0, "mm": 365000, "mp": 0, "p": "P3", "md": [5986.0, 6752.5, 7081.0, 9198.0, 12629.0, 4672.0, 7519.0, 8249.0, 9672.5, 10475.5, 11899.0, 15147.5, 7373.0, 10731.0, 12483.0, 12519.5, 14271.5, 16315.5, 22192.0, 12081.5, 18980.0, 22557.0, 27119.5, 18177.0, 0, 10074.0, 5292.5, 8869.5, 10986.5, 15111.0, 10585.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1155", "n": "Bonsucesso", "num": "55", "r": "T", "v": 0, "mm": 615000, "mp": 0, "p": "P1", "md": [10086.0, 11377.5, 11931.0, 15498.0, 21279.0, 7872.0, 12669.0, 13899.0, 16297.5, 17650.5, 20049.0, 25522.5, 12423.0, 18081.0, 21033.0, 21094.5, 24046.5, 27490.5, 37392.0, 20356.5, 31980.0, 38007.0, 45694.5, 30627.0, 0, 16974.0, 8917.5, 14944.5, 18511.5, 25461.0, 17835.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1028", "n": "Santa Cruz", "num": "28", "r": "T", "v": 0, "mm": 370000, "mp": 0, "p": "P3", "md": [6068.0, 6845.0, 7178.0, 9324.0, 12802.0, 4736.0, 7622.0, 8362.0, 9805.0, 10619.0, 12062.0, 15355.0, 7474.0, 10878.0, 12654.0, 12691.0, 14467.0, 16539.0, 22496.0, 12247.0, 19240.0, 22866.0, 27491.0, 18426.0, 0, 10212.0, 5365.0, 8991.0, 11137.0, 15318.0, 10730.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1051", "n": "BH Centro (MG)", "num": "51", "r": "R", "v": 0, "mm": 220000, "mp": 0, "p": "P3", "md": [3608.0, 4070.0, 4268.0, 5544.0, 7612.0, 2816.0, 4532.0, 4972.0, 5830.0, 6314.0, 7172.0, 9130.0, 4444.0, 6468.0, 7524.0, 7546.0, 8602.0, 9834.0, 13376.0, 7282.0, 11440.0, 13596.0, 16346.0, 10956.0, 0, 6072.0, 3190.0, 5346.0, 6622.0, 9108.0, 6380.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1099", "n": "Shop Mooca Plaza (SP)", "num": "99", "r": "R", "v": 0, "mm": 340000, "mp": 0, "p": "P3", "md": [5576.0, 6290.0, 6596.0, 8568.0, 11764.0, 4352.0, 7004.0, 7684.0, 9010.0, 9758.0, 11084.0, 14110.0, 6868.0, 9996.0, 11628.0, 11662.0, 13294.0, 15198.0, 20672.0, 11254.0, 17680.0, 21012.0, 25262.0, 16932.0, 0, 9384.0, 4930.0, 8262.0, 10234.0, 14076.0, 9860.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1137", "n": "Catete", "num": "37", "r": "R", "v": 0, "mm": 230000, "mp": 0, "p": "P3", "md": [3772.0, 4255.0, 4462.0, 5796.0, 7958.0, 2944.0, 4738.0, 5198.0, 6095.0, 6601.0, 7498.0, 9545.0, 4646.0, 6762.0, 7866.0, 7889.0, 8993.0, 10281.0, 13984.0, 7613.0, 11960.0, 14214.0, 17089.0, 11454.0, 0, 6348.0, 3335.0, 5589.0, 6923.0, 9522.0, 6670.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1202", "n": "Ilha Plaza", "num": "02", "r": "T", "v": 0, "mm": 340000, "mp": 0, "p": "P3", "md": [5576.0, 6290.0, 6596.0, 8568.0, 11764.0, 4352.0, 7004.0, 7684.0, 9010.0, 9758.0, 11084.0, 14110.0, 6868.0, 9996.0, 11628.0, 11662.0, 13294.0, 15198.0, 20672.0, 11254.0, 17680.0, 21012.0, 25262.0, 16932.0, 0, 9384.0, 4930.0, 8262.0, 10234.0, 14076.0, 9860.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1130", "n": "São Gonçalo", "num": "30", "r": "R", "v": 0, "mm": 350000, "mp": 0, "p": "P3", "md": [5740.0, 6475.0, 6790.0, 8820.0, 12110.0, 4480.0, 7210.0, 7910.0, 9275.0, 10045.0, 11410.0, 14525.0, 7070.0, 10290.0, 11970.0, 12005.0, 13685.0, 15645.0, 21280.0, 11585.0, 18200.0, 21630.0, 26005.0, 17430.0, 0, 9660.0, 5075.0, 8505.0, 10535.0, 14490.0, 10150.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1150", "n": "Downtown", "num": "50", "r": "T", "v": 0, "mm": 255000, "mp": 0, "p": "P3", "md": [4182.0, 4717.5, 4947.0, 6426.0, 8823.0, 3264.0, 5253.0, 5763.0, 6757.5, 7318.5, 8313.0, 10582.5, 5151.0, 7497.0, 8721.0, 8746.5, 9970.5, 11398.5, 15504.0, 8440.5, 13260.0, 15759.0, 18946.5, 12699.0, 0, 7038.0, 3697.5, 6196.5, 7675.5, 10557.0, 7395.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1170", "n": "Nova Iguaçu SH", "num": "70", "r": "M", "v": 0, "mm": 430000, "mp": 0, "p": "P2", "md": [7052.0, 7955.0, 8342.0, 10836.0, 14878.0, 5504.0, 8858.0, 9718.0, 11395.0, 12341.0, 14018.0, 17845.0, 8686.0, 12642.0, 14706.0, 14749.0, 16813.0, 19221.0, 26144.0, 14233.0, 22360.0, 26574.0, 31949.0, 21414.0, 0, 11868.0, 6235.0, 10449.0, 12943.0, 17802.0, 12470.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1161", "n": "Bangu", "num": "61", "r": "T", "v": 0, "mm": 270000, "mp": 0, "p": "P3", "md": [4428.0, 4995.0, 5238.0, 6804.0, 9342.0, 3456.0, 5562.0, 6102.0, 7155.0, 7749.0, 8802.0, 11205.0, 5454.0, 7938.0, 9234.0, 9261.0, 10557.0, 12069.0, 16416.0, 8937.0, 14040.0, 16686.0, 20061.0, 13446.0, 0, 7452.0, 3915.0, 6561.0, 8127.0, 11178.0, 7830.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1129", "n": "São Gonçalo SH", "num": "29", "r": "R", "v": 0, "mm": 260000, "mp": 0, "p": "P3", "md": [4264.0, 4810.0, 5044.0, 6552.0, 8996.0, 3328.0, 5356.0, 5876.0, 6890.0, 7462.0, 8476.0, 10790.0, 5252.0, 7644.0, 8892.0, 8918.0, 10166.0, 11622.0, 15808.0, 8606.0, 13520.0, 16068.0, 19318.0, 12948.0, 0, 7176.0, 3770.0, 6318.0, 7826.0, 10764.0, 7540.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1132", "n": "Centro", "num": "32", "r": "R", "v": 0, "mm": 260000, "mp": 0, "p": "P3", "md": [4264.0, 4810.0, 5044.0, 6552.0, 8996.0, 3328.0, 5356.0, 5876.0, 6890.0, 7462.0, 8476.0, 10790.0, 5252.0, 7644.0, 8892.0, 8918.0, 10166.0, 11622.0, 15808.0, 8606.0, 13520.0, 16068.0, 19318.0, 12948.0, 0, 7176.0, 3770.0, 6318.0, 7826.0, 10764.0, 7540.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1089", "n": "Porto Velho", "num": "89", "r": "T", "v": 0, "mm": 250000, "mp": 0, "p": "P3", "md": [4100.0, 4625.0, 4850.0, 6300.0, 8650.0, 3200.0, 5150.0, 5650.0, 6625.0, 7175.0, 8150.0, 10375.0, 5050.0, 7350.0, 8550.0, 8575.0, 9775.0, 11175.0, 15200.0, 8275.0, 13000.0, 15450.0, 18575.0, 12450.0, 0, 6900.0, 3625.0, 6075.0, 7525.0, 10350.0, 7250.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1204", "n": "Itaboraí", "num": "04", "r": "R", "v": 0, "mm": 230000, "mp": 0, "p": "P3", "md": [3772.0, 4255.0, 4462.0, 5796.0, 7958.0, 2944.0, 4738.0, 5198.0, 6095.0, 6601.0, 7498.0, 9545.0, 4646.0, 6762.0, 7866.0, 7889.0, 8993.0, 10281.0, 13984.0, 7613.0, 11960.0, 14214.0, 17089.0, 11454.0, 0, 6348.0, 3335.0, 5589.0, 6923.0, 9522.0, 6670.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"c": "1197", "n": "Centro (Alfândega)", "num": "97", "r": "R", "v": 0, "mm": 200000, "mp": 0, "p": "P3", "md": [3280.0, 3700.0, 3880.0, 5040.0, 6920.0, 2560.0, 4120.0, 4520.0, 5300.0, 5740.0, 6520.0, 8300.0, 4040.0, 5880.0, 6840.0, 6860.0, 7820.0, 8940.0, 12160.0, 6620.0, 10400.0, 12360.0, 14860.0, 9960.0, 0, 5520.0, 2900.0, 4860.0, 6020.0, 8280.0, 5800.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}]},API='https://script.google.com/macros/s/AKfycby74n9FlCpQT8VFXmgCVWh5Dy8xGg5o9h7xd3cp4pzFRPvkl-RRzQTba8nGwvLXcgsM/exec',$=function(i){return document.getElementById(i)},H=document.documentElement;
+ var NOME={R:'Regional Ramon',T:'Regional Tuanne',M:'Regional Mandu','*':'Rede'},CURTO={R:'Ramon',T:'Tuanne',M:'Mandu'};
+ var g='R',sh=null,VIVO=null,VEND=null,shOpt={};
+ var POR={};A.lojas.forEach(function(l){POR[l.c]=l});
+ function brl(v){return 'R$ '+Math.round(v||0).toLocaleString('pt-BR')}
+ function mil(v){v=v||0;return 'R$ '+(v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':v>=1e3?(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':Math.round(v).toLocaleString('pt-BR'))}
+ function pf(x){return x==null?'—':(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'}
+ function cor(x){return x==null?'#8f8471':x>=1?'#2fbf71':x>=.9?'#f2b544':x>=.8?'#f08a3c':'#e0393e'}
+ /* % da loja: meta do período (até ontem) quando já há dias apurados; senão, meta do mês */
+ var PER=A.lojas.some(function(l){return l.mp>0});
+ function pc(l){return PER?(l.mp?l.v/l.mp:null):(l.mm?l.v/l.mm:null)}
+ function soma(ls){var v=0,m=0,mm=0;ls.forEach(function(l){v+=l.v;m+=l.mp;mm+=l.mm});return{v:v,mp:m,mm:mm}}
+ function pcs(s){return PER?(s.mp?s.v/s.mp:null):(s.mm?s.v/s.mm:null)}
+ var LBL=PER?'da meta até ontem':'da meta do mês';
+ function doGrupo(gr){return A.lojas.filter(function(l){return gr==='*'||l.r===gr})}
+ function ordena(ls){return ls.slice().sort(function(a,b){return (pc(b)||0)-(pc(a)||0)||b.v-a.v})}
+ function eu(){return H.dataset.minhaLoja||''}
+ function anel(id,x,cl){var R=52,C=2*Math.PI*R,p=Math.max(0,Math.min(1,x||0));
+  return '<div class="na-ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="gr'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0393e"/><stop offset=".55" stop-color="#f2b544"/><stop offset="1" stop-color="#2fbf71"/></linearGradient></defs>'+
+   '<circle class="bg" cx="60" cy="60" r="'+R+'" fill="none" stroke-width="11"/><circle class="fg" data-alvo="'+(C*(1-p))+'" cx="60" cy="60" r="'+R+'" fill="none" stroke-width="11" stroke="url(#gr'+id+')" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg>'+
+   '<div class="c"><div class="pc" data-conta="'+((x||0)*100)+'">0%</div><div class="lb">'+LBL+'</div></div></div>'}
+ function anima(root){root.querySelectorAll('.fg[data-alvo]').forEach(function(c){setTimeout(function(){c.style.strokeDashoffset=c.getAttribute('data-alvo')},60)});
+  root.querySelectorAll('[data-conta]').forEach(function(el){var ate=+el.getAttribute('data-conta'),t0=null;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);
+   el.textContent=(ate*k).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+ function posicao(c,ls){var o=ordena(ls);for(var i=0;i<o.length;i++)if(o[i].c===c)return i+1;return 0}
+ function pinta(){
+  var ls=doGrupo(g),s=soma(ls),me=POR[eu()],rede=soma(A.lojas);
+  $('na-tit').textContent=NOME[g];
+  $('na-sub').textContent=ls.length+' lojas · '+(A.atual?'atualizado '+A.atual:'dezembro')+(A.dia?' · dia '+A.dia+' de 31':'');
+  var rc='<div class="na-rc"><div class="l">Rede · '+A.lojas.length+' lojas</div>'+anel('a',pcs(rede))+'<div class="vv">'+mil(rede.v)+'</div></div>';
+  if(me)rc+='<div class="na-rc eu"><div class="l">Sua loja · '+me.n+' '+me.num+'</div>'+anel('b',pc(me))+'<div class="vv">'+mil(me.v)+'</div></div>';
+  else if(g!=='*')rc+='<div class="na-rc"><div class="l">'+NOME[g]+'</div>'+anel('b',pcs(s))+'<div class="vv">'+mil(s.v)+'</div></div>';
+  $('na-rings').innerHTML=rc;$('na-rings').style.gridTemplateColumns=(me||g!=='*')?'1fr 1fr':'1fr';
+  var temVenda=A.lojas.some(function(l){return l.v>0});
+  if(me){var rg=doGrupo(me.r);$('na-col').innerHTML='<div class="na-cc"><div class="n">'+(temVenda?posicao(me.c,A.lojas)+'º':'–')+'</div><div class="t"><b>na Rede</b>de '+A.lojas.length+' lojas</div></div>'+
+   '<div class="na-cc"><div class="n">'+(temVenda?posicao(me.c,rg)+'º':'–')+'</div><div class="t"><b>na '+NOME[me.r]+'</b>de '+rg.length+' lojas</div></div>';$('na-col').style.display=''}
+  else $('na-col').style.display='none';
+  $('na-gt').innerHTML=(g==='*'?'Todas as lojas da Rede':'Lojas da '+NOME[g])+'<small>'+mil(s.v)+' de '+mil(PER?s.mp:s.mm)+' · '+LBL+'</small>';
+  var gp=pcs(s);$('na-gp').textContent=pf(gp);$('na-gp').style.color=cor(gp);$('na-gb').style.width='0';setTimeout(function(){$('na-gb').style.width=Math.min(100,(gp||0)*100)+'%'},60);
+  var o=ordena(ls);
+  $('na-tiles').innerHTML=o.map(function(l,i){var x=pc(l);return '<button class="na-ti'+(l.c===eu()?' eu':'')+'" data-loja="'+l.c+'" style="--c:'+cor(x)+';animation-delay:'+Math.min(i,16)*25+'ms">'+
+   '<span class="rk">'+(i+1)+'º</span><div class="n">'+l.n+' <b>'+l.num+'</b></div><div class="p">'+pf(x)+'</div>'+
+   '<div class="v">'+mil(l.v)+' de '+mil(l.mm)+'<br>meta do mês'+(g==='*'?' · '+CURTO[l.r]:'')+'</div><div class="bar"><i style="width:'+Math.min(100,(l.mm?l.v/l.mm:0)*100)+'%"></i></div></button>'}).join('');
+  anima($('nh'));
+  document.querySelectorAll('#na-bar .rg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-g')===g)});
+ }
+ /* ---------- abrir uma loja (página do painel) ---------- */
+ function abreLoja(c){fechaSh();$('nh').classList.add('off');if(typeof aba==='function')aba('loja-'+c);$('na-voltar').classList.add('on');scrollTo(0,0);cardVend(c)}
+ function inicio(){fechaSh();$('na-voltar').classList.remove('on');$('nh').classList.remove('off');$('nh').scrollTop=0;pinta()}
+ /* ---------- dados ao vivo (servidor do Jarbas) ---------- */
+ function post(acao){return fetch(API,{method:'POST',body:JSON.stringify({acao:acao})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+ function pegaVivo(){return post('natal').then(function(j){if(!j||!j.parcial||!j.parcial.lojas)throw 0;VIVO=j.parcial;$('na-hojesub').textContent='atualizado às '+VIVO.hora;return VIVO})}
+ function pegaVend(){return post('natalVend').then(function(j){if(j&&j.vend&&j.vend.lojas){VEND=j.vend;return VEND}throw 0})}
+ /* vendedores: ao vivo do Jarbas; se ainda não houver, o arquivo do painel (do dia anterior) */
+ function vendLoja(c){if(VEND&&VEND.lojas[c])return {vivo:true,ls:VEND.lojas[c]};var f=A.vend&&A.vend[c];return f?{vivo:false,ls:f}:null}
+ /* ---------- folhas ---------- */
+ function fechaSh(){sh=null;$('na-sh').classList.remove('on');document.querySelectorAll('#na-bar .at button').forEach(function(b){b.classList.remove('on')})}
+ function abreSh(k,opt){sh=k;shOpt=opt||{};$('na-sh').classList.add('on');$('na-sh').scrollTop=0;
+  document.querySelectorAll('#na-bar .at button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-sh')===k)});pintaSh()}
+ function topo(tag,tit,sub){return '<button class="na-x" data-fecha="1">‹ Voltar ao início</button><div class="na-tag"><i></i>'+tag+'</div><div class="na-t">'+tit+'</div>'+(sub?'<div class="na-sub">'+sub+'</div>':'')}
+ function chips(nome,opts,atual){return '<div class="na-chips">'+opts.map(function(o){return '<button data-'+nome+'="'+o[0]+'" class="'+(o[0]===atual?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'}
+ function linha(i,nome,sub,val,vsub,me,extra){return '<div class="na-r'+(me?' eu':'')+'" style="animation-delay:'+Math.min(i,16)*25+'ms"><div class="p">'+(i==null?'–':(i+1)+'º')+'</div><div class="n">'+nome+(sub?'<small>'+sub+'</small>':'')+(extra||'')+'</div><div class="s">'+val+(vsub?'<small>'+vsub+'</small>':'')+'</div></div>'}
+ function pintaSh(){var el=$('na-sh'),h='';
+  if(sh==='lojas'){var o=ordena(doGrupo(g));
+   h=topo('Ranking lojas',NOME[g],o.length+' lojas · '+LBL)+o.map(function(l,i){return linha(i,l.n+' '+l.num,g==='*'?NOME[l.r]:'',pf(pc(l)),mil(l.v),l.c===eu())}).join('')}
+  else if(sh==='hoje'){h=topo('Ao vivo','Venda de hoje',NOME[g]+(VIVO?' · atualizado às '+VIVO.hora:''));
+   if(!VIVO)h+='<div class="na-vz">Carregando a venda de hoje…</div>';
+   else{var ls=doGrupo(g).map(function(l){var x=VIVO.lojas[l.c]||{v:0,at:0};return{l:l,v:x.v,at:x.at}}).sort(function(a,b){return b.v-a.v});
+    var tot=ls.reduce(function(s,x){return s+x.v},0);h+='<div class="na-sub">Total: <b style="color:#ffd77a">'+brl(tot)+'</b> · atualiza de 30 em 30 min</div>';
+    h+=ls.map(function(x,i){return linha(i,x.l.n+' '+x.l.num,(g==='*'?NOME[x.l.r]+' · ':'')+x.at+' atendimentos',mil(x.v),'',x.l.c===eu())}).join('')}}
+  else if(sh==='vend'){var modo=shOpt.modo||'hoje',esc=shOpt.esc||(eu()?'loja':'grupo');
+   h=topo('Ranking de vendedores',modo==='hoje'?'Vendas de hoje':'Mês de dezembro','');
+   h+=chips('modo',[['hoje','Hoje'],['mes','Mês']],modo)+chips('esc',(eu()?[['loja','Minha loja']]:[]).concat([['grupo',NOME[g]]]),esc);
+   var cods=esc==='loja'&&eu()?[eu()]:doGrupo(g).map(function(l){return l.c}),todos=[],algum=false,vivo=false;
+   cods.forEach(function(c){var d=vendLoja(c);if(!d)return;algum=true;vivo=vivo||d.vivo;d.ls.forEach(function(x){if(x.g)return;var hj=d.vivo?x.h:null;
+    var m=x.m!=null?x.m:(x.d||[]).reduce(function(s,v){return s+(v||0)},0),mt=x.mt!=null?x.mt:(x.dm||[]).reduce(function(s,v){return s+(v||0)},0);
+    todos.push({n:x.n,c:c,h:hj,m:m,mt:mt})})});
+   if(!algum)h+='<div class="na-vz">A venda por vendedor aparece aqui assim que o Jarbas atualizar o ranking de vendedores (Sistema Corporativo).</div>';
+   else if(modo==='hoje'&&!vivo)h+='<div class="na-vz">A venda de hoje por vendedor ainda não chegou. Veja o mês enquanto isso.</div>';
+   else{var L=todos.filter(function(x){return modo==='hoje'?x.h>0:x.m>0}).sort(function(a,b){return modo==='hoje'?b.h-a.h:((b.mt?b.m/b.mt:0)-(a.mt?a.m/a.mt:0)||b.m-a.m)}).slice(0,60);
+    if(!L.length)h+='<div class="na-vz">Ainda sem vendas '+(modo==='hoje'?'hoje':'no mês')+'.</div>';
+    h+=L.map(function(x,i){var l=POR[x.c]||{n:x.c,num:''};return linha(i,x.n,l.n+' '+l.num,modo==='hoje'?mil(x.h):pf(x.mt?x.m/x.mt:null),modo==='hoje'?'':mil(x.m),x.c===eu())}).join('')}}
+  else if(sh==='cor'){h=corrida()}
+  el.innerHTML=h}
+ /* ---------- corrida (regras do Ramon, 01/12) ---------- */
+ var SEM={S1:{a:1,b:6,t:'01/12 a 06/12',ger:300,ven:150},S2:{a:7,b:13,t:'07/12 a 13/12',ger:400,ven:200},S3:{a:14,b:24,t:'14/12 a 24/12',ger:500,ven:300},
+  S4:{a:26,b:31,t:'26/12 a 31/12',ger:350,ven:200},MES:{a:1,b:31,t:'01/12 a 31/12'}};
+ var GR=[{k:'P1',n:'Grupo 01',f:'Faturamento acima de R$ 600 mil',mes:8000},{k:'P2',n:'Grupo 02',f:'Faturamento de R$ 380 mil a R$ 600 mil',mes:5000},{k:'P3',n:'Grupo 03',f:'Faturamento até R$ 380 mil',mes:3000}];
+ var hoje=new Date(),DH=hoje.getMonth()===11?hoje.getDate():(hoje.getMonth()<11?1:31);
+ function semAtual(){for(var k in SEM)if(k!=='MES'&&DH>=SEM[k].a&&DH<=SEM[k].b)return k;return DH===25?'S4':'MES'}
+ function corrida(){var per=shOpt.per||semAtual(),quem=shOpt.quem||'ger',P=SEM[per];
+  var h=topo('Natal das Águias','Corridas','Lojas próprias · '+P.t);
+  h+=chips('quem',[['ger','Gerentes'],['ven','Vendedores']],quem)+chips('per',[['S1','S1'],['S2','S2'],['S3','S3'],['S4','S4'],['MES','Mês']],per);
+  var rest=DH<P.a?-1:DH>P.b?0:P.b-DH+1;h+='<div class="na-sub">'+(rest<0?'Começa em '+String(P.a).padStart(2,'0')+'/12':rest===0?'Período encerrado':rest===1?'Último dia!':'Faltam '+rest+' dias')+'</div>';
+  GR.forEach(function(G){var ls=A.lojas.filter(function(l){return l.p===G.k});
+   var premio=quem==='ger'?(per==='MES'?G.mes:P.ger):(per==='MES'?null:P.ven);
+   var regra=quem==='ger'?(per==='MES'?'Gerente 1º lugar geral do grupo · condicionante: loja com a cota batida':'Melhor gerente do grupo (% sobre a meta)')
+     :(per==='MES'?'Sem prêmio mensal para vendedores (só acompanhamento)':per==='S4'?'Vendedor com mais boletas de R$ 249,90 ou mais':'Melhor vendedor do grupo (% sobre a meta)');
+   h+='<div class="na-grp"><div class="hd"><div class="k">'+G.f+' · '+ls.length+' lojas</div><div class="g">'+G.n+' – <span>Lojas próprias</span></div></div>'+
+    '<div class="pr"><b>'+(premio?brl(premio):'—')+'</b><small>'+regra+'</small></div><div class="ls">';
+   if(quem==='ger'){var r=ls.map(function(l){var v=0,m=0,mm=0;for(var d=P.a;d<=P.b;d++){v+=l.vd[d-1]||0;m+=l.md[d-1]||0}for(var d2=0;d2<31;d2++)mm+=l.md[d2]||0;
+      return{l:l,v:v,m:m,p:m?v/m:0,cota:per==='MES'&&mm>0&&l.v>=mm}}).sort(function(a,b){return b.p-a.p||b.v-a.v});
+    var algo=r.some(function(x){return x.v>0});
+    h+=r.map(function(x,i){return linha(algo?i:null,x.l.n+' '+x.l.num,NOME[x.l.r],algo?pf(x.p):'',algo?mil(x.v):'',x.l.c===eu(),x.cota?'<span class="na-ok">Cota batida</span>':'')}).join('')}
+   else{if(per==='S4'){h+='<div class="na-vz">O número de boletas por vendedor ainda não vem do sistema. Este ranking entra quando a fonte for ligada.</div>'}
+    else{var vs=[];ls.forEach(function(l){var d=vendLoja(l.c);if(!d)return;d.ls.forEach(function(x){if(x.g||!x.d)return;var v=0,m=0;for(var k=P.a;k<=P.b;k++){v+=x.d[k-1]||0;m+=(x.dm||[])[k-1]||0}if(m>0||v>0)vs.push({n:x.n,l:l,v:v,m:m,p:m?v/m:0})})});
+     vs.sort(function(a,b){return b.p-a.p||b.v-a.v});var top=vs.filter(function(x){return x.v>0}).slice(0,10);
+     h+=top.length?top.map(function(x,i){return linha(i,x.n,x.l.n+' '+x.l.num+' · '+CURTO[x.l.r],pf(x.p),mil(x.v),x.l.c===eu())}).join(''):'<div class="na-vz">'+(vs.length?'Ainda sem vendas no período.':'Aguardando a venda por vendedor do Jarbas.')+'</div>'}}
+   h+='</div></div>'});
+  return h}
+ /* ---------- ranking de vendedores dentro da página da loja ---------- */
+ function cardVend(c){var pg=document.getElementById('loja-'+c);if(!pg)return;var old=document.getElementById('na-vc-'+c);if(old)old.remove();
+  var d=vendLoja(c),l=POR[c]||{n:'',num:''};var h='<div class="na-vc" id="na-vc-'+c+'"><h3>Ranking de vendedores · '+l.n+' '+l.num+'</h3>';
+  if(!d)h+='<div class="na-vz" style="padding:10px">Aguardando a venda por vendedor do Jarbas.</div>';
+  else{var L=d.ls.filter(function(x){return !x.g}).map(function(x){var m=x.m!=null?x.m:(x.d||[]).reduce(function(s,v){return s+(v||0)},0),mt=x.mt!=null?x.mt:(x.dm||[]).reduce(function(s,v){return s+(v||0)},0);return{n:x.n,h:d.vivo?x.h:null,m:m,mt:mt}})
+    .sort(function(a,b){return b.m-a.m});
+   h+='<div class="na-sub" style="margin:2px 0 8px">Mês de dezembro'+(d.vivo?' · hoje ao vivo':' · até ontem')+'</div>'+L.map(function(x,i){return linha(i,x.n,(x.h!=null?'Hoje: '+mil(x.h)+' · ':'')+'meta '+mil(x.mt),mil(x.m),pf(x.mt?x.m/x.mt:null),false)}).join('')}
+  h+='</div>';var alvo=pg.querySelector('.crumb');if(alvo)alvo.insertAdjacentHTML('afterend',h);else pg.insertAdjacentHTML('afterbegin',h)}
+ /* ---------- eventos ---------- */
+ document.addEventListener('click',function(e){var t;
+  if((t=e.target.closest('#na-tiles [data-loja]'))){abreLoja(t.getAttribute('data-loja'));return}
+  if((t=e.target.closest('#na-bar .rg button'))){g=t.getAttribute('data-g');if(sh&&sh!=='cor'){$('nh').classList.remove('off');$('na-voltar').classList.remove('on');pinta();pintaSh()}else inicio();return}
+  if((t=e.target.closest('#na-bar .at button'))){var k=t.getAttribute('data-sh');if(sh===k){fechaSh();return}abreSh(k);if(k==='vend'||k==='cor')pegaVend().then(function(){if(sh===k)pintaSh()}).catch(function(){});return}
+  if((t=e.target.closest('[data-fecha]'))){fechaSh();return}
+  if((t=e.target.closest('#na-sh [data-modo]'))){shOpt.modo=t.getAttribute('data-modo');pintaSh();return}
+  if((t=e.target.closest('#na-sh [data-esc]'))){shOpt.esc=t.getAttribute('data-esc');pintaSh();return}
+  if((t=e.target.closest('#na-sh [data-quem]'))){shOpt.quem=t.getAttribute('data-quem');pintaSh();return}
+  if((t=e.target.closest('#na-sh [data-per]'))){shOpt.per=t.getAttribute('data-per');pintaSh();return}
+ });
+ $('na-hoje').onclick=function(){abreSh('hoje');pegaVivo().then(function(){if(sh==='hoje')pintaSh()}).catch(function(){if(sh==='hoje')$('na-sh').innerHTML=topo('Ao vivo','Venda de hoje','')+'<div class="na-vz">A venda de hoje aparece aqui a partir das 10h.</div>'})};
+ $('na-vhoje').onclick=function(){abreSh('vend',{modo:'hoje'});pegaVend().then(function(){if(sh==='vend')pintaSh()}).catch(function(){})};
+ $('na-voltar').onclick=inicio;
+ $('na-full').onclick=function(){$('nh').classList.add('off');$('na-voltar').classList.add('on');if(typeof aba==='function')aba(document.getElementById('geral')?'geral':'reg'+(g==='*'?'R':g));scrollTo(0,0)};
+ /* gerente: quando entra (ou troca) a loja pelo PIN, a tela inicial abre na regional dela */
+ new MutationObserver(function(){var me=POR[eu()];if(me)g=me.r;else if(!eu())g='R';inicio()}).observe(H,{attributes:true,attributeFilter:['data-minha-loja']});
+ setInterval(function(){pegaVivo().then(function(){if(sh==='hoje')pintaSh()}).catch(function(){})},5*60*1000);
+ pegaVivo().catch(function(){});pegaVend().catch(function(){});
+ var me0=POR[eu()];if(me0)g=me0.r;pinta();
 })();
 </script>
-<!-- TELA INICIAL Natal das Águias - fim -->
-<!-- CORRIDAS Natal das Águias - início (dados injetados pelo publicar_site_natal.py) -->
-<style>
-#nc-bar{position:fixed;left:0;right:0;bottom:0;z-index:9600;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(7,8,10,.95);border-top:1px solid #2a2d32;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#nc-bar button{flex:1;min-height:54px;border-radius:14px;border:1.5px solid #3a3220;background:#15171b;color:#f6efe2;font:700 18px "Inter",system-ui,sans-serif}
-#nc-bar button.on{background:#f2b544;color:#07080a;border-color:#f2b544}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-#nh{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
-#nc{position:fixed;inset:0;z-index:9500;display:none;overflow-y:auto;overflow-x:hidden;background:radial-gradient(120% 60% at 50% 0,#1a1408 0,#07080a 60%);color:#f6efe2;font-family:"Inter",system-ui,sans-serif;padding:calc(64px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
-#nc.on{display:block}#nc *{box-sizing:border-box}
-.nc-tag{font:700 15px "Rajdhani","Segoe UI",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e0393e}
-.nc-t{font:700 34px/1.05 "Rajdhani","Segoe UI",sans-serif;text-transform:uppercase;margin:4px 0 12px}
-.nc-per{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
-.nc-per button,.nc-gr button{min-height:50px;border-radius:14px;border:1.5px solid #3a3220;background:#15171b;color:#f6efe2;font:700 17px "Inter",sans-serif;padding:0}
-.nc-per button.on,.nc-gr button.on{background:#f2b544;color:#07080a;border-color:#f2b544}
-.nc-gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.nc-pr{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#3a3220,#15171b);border:1.5px solid #f2b544;border-radius:18px;padding:14px 16px;margin-bottom:14px}
-.nc-pr .ic{font-size:36px}.nc-pr .v{font:700 34px/1 "Rajdhani",sans-serif;color:#ffd77a}.nc-pr .l{font-size:16px;color:#e9e2d4}
-.nc-dias{font-size:17px;color:#cfc6b4;margin:-4px 0 14px}
-.nc-r{display:flex;align-items:center;gap:10px;background:#111317;border:1px solid #2a2d32;border-radius:16px;padding:12px 14px;margin-bottom:8px;animation:nc-in .35s ease both}
-.nc-r.me{border:2px solid #f2b544;background:#1b1810}
-.nc-r .p{font:700 26px "Rajdhani",sans-serif;width:36px;color:#ffd77a;flex:none}
-.nc-r .n{flex:1;min-width:0;font-size:17px;font-weight:600}
-.nc-r .n small{display:block;font-size:14px;color:#b9ad97;font-weight:500}
-.nc-r .s{font:700 24px "Rajdhani",sans-serif;flex:none}
-.nc-ok{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:#07080a;background:#43d17a;border-radius:10px;padding:2px 8px}
-.nc-vazio{text-align:center;font-size:19px;color:#cfc6b4;padding:26px 10px}
-@keyframes nc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#nc *{animation:none!important}}
-</style>
-<div id="nc">
- <div class="nc-tag">Natal das Águias</div><div class="nc-t">Corridas</div>
- <div class="nc-per" id="nc-per"><button data-k="S1">S1</button><button data-k="S2">S2</button><button data-k="S3">S3</button><button data-k="S4">S4</button><button data-k="MES">Mês</button></div>
- <div class="nc-gr" id="nc-gr"><button data-k="P1" class="on">P1</button><button data-k="P2">P2</button><button data-k="P3">P3</button></div>
- <div class="nc-pr"><div class="ic">🏆</div><div><div class="v" id="nc-pv"></div><div class="l" id="nc-pl"></div></div></div>
- <div class="nc-dias" id="nc-dias"></div>
- <div id="nc-rank"></div>
-</div>
-<div id="nc-bar"><button id="nc-ini" class="on">Início</button><button id="nc-btn">🏁 Corridas</button></div>
-<script>
-(function(){
- var C={"lojas": [{"n": "Barra SH", "r": "M", "p": "P1", "md": [27060.0, 30525.0, 32010.0, 41580.0, 57090.0, 21120.0, 33990.0, 37290.0, 43725.0, 47355.0, 53790.0, 68475.0, 33330.0, 48510.0, 56430.0, 56595.0, 64515.0, 73755.0, 100320.0, 54615.0, 85800.0, 101970.0, 122595.0, 82170.0, 0, 45540.0, 23925.0, 40095.0, 49665.0, 68310.0, 47850.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Norte SH", "r": "T", "p": "P1", "md": [16400.0, 18500.0, 19400.0, 25200.0, 34600.0, 12800.0, 20600.0, 22600.0, 26500.0, 28700.0, 32600.0, 41500.0, 20200.0, 29400.0, 34200.0, 34300.0, 39100.0, 44700.0, 60800.0, 33100.0, 52000.0, 61800.0, 74300.0, 49800.0, 0, 27600.0, 14500.0, 24300.0, 30100.0, 41400.0, 29000.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Nova América SH", "r": "T", "p": "P1", "md": [16400.0, 18500.0, 19400.0, 25200.0, 34600.0, 12800.0, 20600.0, 22600.0, 26500.0, 28700.0, 32600.0, 41500.0, 20200.0, 29400.0, 34200.0, 34300.0, 39100.0, 44700.0, 60800.0, 33100.0, 52000.0, 61800.0, 74300.0, 49800.0, 0, 27600.0, 14500.0, 24300.0, 30100.0, 41400.0, 29000.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Tijuca SH", "r": "M", "p": "P1", "md": [12300.0, 13875.0, 14550.0, 18900.0, 25950.0, 9600.0, 15450.0, 16950.0, 19875.0, 21525.0, 24450.0, 31125.0, 15150.0, 22050.0, 25650.0, 25725.0, 29325.0, 33525.0, 45600.0, 24825.0, 39000.0, 46350.0, 55725.0, 37350.0, 0, 20700.0, 10875.0, 18225.0, 22575.0, 31050.0, 21750.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Freguesia", "r": "R", "p": "P1", "md": [10824.0, 12210.0, 12804.0, 16632.0, 22836.0, 8448.0, 13596.0, 14916.0, 17490.0, 18942.0, 21516.0, 27390.0, 13332.0, 19404.0, 22572.0, 22638.0, 25806.0, 29502.0, 40128.0, 21846.0, 34320.0, 40788.0, 49038.0, 32868.0, 0, 18216.0, 9570.0, 16038.0, 19866.0, 27324.0, 19140.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Carioca SH", "r": "T", "p": "P1", "md": [13612.0, 15355.0, 16102.0, 20916.0, 28718.0, 10624.0, 17098.0, 18758.0, 21995.0, 23821.0, 27058.0, 34445.0, 16766.0, 24402.0, 28386.0, 28469.0, 32453.0, 37101.0, 50464.0, 27473.0, 43160.0, 51294.0, 61669.0, 41334.0, 0, 22908.0, 12035.0, 20169.0, 24983.0, 34362.0, 24070.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Niterói Plaza SH", "r": "R", "p": "P1", "md": [15252.0, 17205.0, 18042.0, 23436.0, 32178.0, 11904.0, 19158.0, 21018.0, 24645.0, 26691.0, 30318.0, 38595.0, 18786.0, 27342.0, 31806.0, 31899.0, 36363.0, 41571.0, 56544.0, 30783.0, 48360.0, 57474.0, 69099.0, 46314.0, 0, 25668.0, 13485.0, 22599.0, 27993.0, 38502.0, 26970.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Copacabana", "r": "R", "p": "P1", "md": [11480.0, 12950.0, 13580.0, 17640.0, 24220.0, 8960.0, 14420.0, 15820.0, 18550.0, 20090.0, 22820.0, 29050.0, 14140.0, 20580.0, 23940.0, 24010.0, 27370.0, 31290.0, 42560.0, 23170.0, 36400.0, 43260.0, 52010.0, 34860.0, 0, 19320.0, 10150.0, 17010.0, 21070.0, 28980.0, 20300.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Bangu SH", "r": "T", "p": "P1", "md": [12300.0, 13875.0, 14550.0, 18900.0, 25950.0, 9600.0, 15450.0, 16950.0, 19875.0, 21525.0, 24450.0, 31125.0, 15150.0, 22050.0, 25650.0, 25725.0, 29325.0, 33525.0, 45600.0, 24825.0, 39000.0, 46350.0, 55725.0, 37350.0, 0, 20700.0, 10875.0, 18225.0, 22575.0, 31050.0, 21750.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Outlet Caxias", "r": "T", "p": "P2", "md": [7544.0, 8510.0, 8924.0, 11592.0, 15916.0, 5888.0, 9476.0, 10396.0, 12190.0, 13202.0, 14996.0, 19090.0, 9292.0, 13524.0, 15732.0, 15778.0, 17986.0, 20562.0, 27968.0, 15226.0, 23920.0, 28428.0, 34178.0, 22908.0, 0, 12696.0, 6670.0, 11178.0, 13846.0, 19044.0, 13340.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Caxias", "r": "T", "p": "P1", "md": [11726.0, 13227.5, 13871.0, 18018.0, 24739.0, 9152.0, 14729.0, 16159.0, 18947.5, 20520.5, 23309.0, 29672.5, 14443.0, 21021.0, 24453.0, 24524.5, 27956.5, 31960.5, 43472.0, 23666.5, 37180.0, 44187.0, 53124.5, 35607.0, 0, 19734.0, 10367.5, 17374.5, 21521.5, 29601.0, 20735.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Icaraí", "r": "R", "p": "P2", "md": [9840.0, 11100.0, 11640.0, 15120.0, 20760.0, 7680.0, 12360.0, 13560.0, 15900.0, 17220.0, 19560.0, 24900.0, 12120.0, 17640.0, 20520.0, 20580.0, 23460.0, 26820.0, 36480.0, 19860.0, 31200.0, 37080.0, 44580.0, 29880.0, 0, 16560.0, 8700.0, 14580.0, 18060.0, 24840.0, 17400.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Taquara", "r": "M", "p": "P2", "md": [7708.0, 8695.0, 9118.0, 11844.0, 16262.0, 6016.0, 9682.0, 10622.0, 12455.0, 13489.0, 15322.0, 19505.0, 9494.0, 13818.0, 16074.0, 16121.0, 18377.0, 21009.0, 28576.0, 15557.0, 24440.0, 29046.0, 34921.0, 23406.0, 0, 12972.0, 6815.0, 11421.0, 14147.0, 19458.0, 13630.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Alcântara", "r": "R", "p": "P2", "md": [9676.0, 10915.0, 11446.0, 14868.0, 20414.0, 7552.0, 12154.0, 13334.0, 15635.0, 16933.0, 19234.0, 24485.0, 11918.0, 17346.0, 20178.0, 20237.0, 23069.0, 26373.0, 35872.0, 19529.0, 30680.0, 36462.0, 43837.0, 29382.0, 0, 16284.0, 8555.0, 14337.0, 17759.0, 24426.0, 17110.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Búzios", "r": "R", "p": "P2", "md": [9676.0, 10915.0, 11446.0, 14868.0, 20414.0, 7552.0, 12154.0, 13334.0, 15635.0, 16933.0, 19234.0, 24485.0, 11918.0, 17346.0, 20178.0, 20237.0, 23069.0, 26373.0, 35872.0, 19529.0, 30680.0, 36462.0, 43837.0, 29382.0, 0, 16284.0, 8555.0, 14337.0, 17759.0, 24426.0, 17110.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Shop Boulevard (MG)", "r": "R", "p": "P3", "md": [5740.0, 6475.0, 6790.0, 8820.0, 12110.0, 4480.0, 7210.0, 7910.0, 9275.0, 10045.0, 11410.0, 14525.0, 7070.0, 10290.0, 11970.0, 12005.0, 13685.0, 15645.0, 21280.0, 11585.0, 18200.0, 21630.0, 26005.0, 17430.0, 0, 9660.0, 5075.0, 8505.0, 10535.0, 14490.0, 10150.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Niterói", "r": "R", "p": "P2", "md": [6560.0, 7400.0, 7760.0, 10080.0, 13840.0, 5120.0, 8240.0, 9040.0, 10600.0, 11480.0, 13040.0, 16600.0, 8080.0, 11760.0, 13680.0, 13720.0, 15640.0, 17880.0, 24320.0, 13240.0, 20800.0, 24720.0, 29720.0, 19920.0, 0, 11040.0, 5800.0, 9720.0, 12040.0, 16560.0, 11600.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Madureira", "r": "T", "p": "P2", "md": [6888.0, 7770.0, 8148.0, 10584.0, 14532.0, 5376.0, 8652.0, 9492.0, 11130.0, 12054.0, 13692.0, 17430.0, 8484.0, 12348.0, 14364.0, 14406.0, 16422.0, 18774.0, 25536.0, 13902.0, 21840.0, 25956.0, 31206.0, 20916.0, 0, 11592.0, 6090.0, 10206.0, 12642.0, 17388.0, 12180.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Campo Grande", "r": "T", "p": "P2", "md": [8528.0, 9620.0, 10088.0, 13104.0, 17992.0, 6656.0, 10712.0, 11752.0, 13780.0, 14924.0, 16952.0, 21580.0, 10504.0, 15288.0, 17784.0, 17836.0, 20332.0, 23244.0, 31616.0, 17212.0, 27040.0, 32136.0, 38636.0, 25896.0, 0, 14352.0, 7540.0, 12636.0, 15652.0, 21528.0, 15080.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Nova Iguaçu", "r": "T", "p": "P2", "md": [7052.0, 7955.0, 8342.0, 10836.0, 14878.0, 5504.0, 8858.0, 9718.0, 11395.0, 12341.0, 14018.0, 17845.0, 8686.0, 12642.0, 14706.0, 14749.0, 16813.0, 19221.0, 26144.0, 14233.0, 22360.0, 26574.0, 31949.0, 21414.0, 0, 11868.0, 6235.0, 10449.0, 12943.0, 17802.0, 12470.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Américas SH", "r": "T", "p": "P2", "md": [7052.0, 7955.0, 8342.0, 10836.0, 14878.0, 5504.0, 8858.0, 9718.0, 11395.0, 12341.0, 14018.0, 17845.0, 8686.0, 12642.0, 14706.0, 14749.0, 16813.0, 19221.0, 26144.0, 14233.0, 22360.0, 26574.0, 31949.0, 21414.0, 0, 11868.0, 6235.0, 10449.0, 12943.0, 17802.0, 12470.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Iguatemi", "r": "R", "p": "P2", "md": [6724.0, 7585.0, 7954.0, 10332.0, 14186.0, 5248.0, 8446.0, 9266.0, 10865.0, 11767.0, 13366.0, 17015.0, 8282.0, 12054.0, 14022.0, 14063.0, 16031.0, 18327.0, 24928.0, 13571.0, 21320.0, 25338.0, 30463.0, 20418.0, 0, 11316.0, 5945.0, 9963.0, 12341.0, 16974.0, 11890.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "São João", "r": "T", "p": "P2", "md": [6396.0, 7215.0, 7566.0, 9828.0, 13494.0, 4992.0, 8034.0, 8814.0, 10335.0, 11193.0, 12714.0, 16185.0, 7878.0, 11466.0, 13338.0, 13377.0, 15249.0, 17433.0, 23712.0, 12909.0, 20280.0, 24102.0, 28977.0, 19422.0, 0, 10764.0, 5655.0, 9477.0, 11739.0, 16146.0, 11310.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Campinas", "r": "R", "p": "P3", "md": [6068.0, 6845.0, 7178.0, 9324.0, 12802.0, 4736.0, 7622.0, 8362.0, 9805.0, 10619.0, 12062.0, 15355.0, 7474.0, 10878.0, 12654.0, 12691.0, 14467.0, 16539.0, 22496.0, 12247.0, 19240.0, 22866.0, 27491.0, 18426.0, 0, 10212.0, 5365.0, 8991.0, 11137.0, 15318.0, 10730.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Méier", "r": "T", "p": "P3", "md": [5986.0, 6752.5, 7081.0, 9198.0, 12629.0, 4672.0, 7519.0, 8249.0, 9672.5, 10475.5, 11899.0, 15147.5, 7373.0, 10731.0, 12483.0, 12519.5, 14271.5, 16315.5, 22192.0, 12081.5, 18980.0, 22557.0, 27119.5, 18177.0, 0, 10074.0, 5292.5, 8869.5, 10986.5, 15111.0, 10585.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Bonsucesso", "r": "T", "p": "P1", "md": [10086.0, 11377.5, 11931.0, 15498.0, 21279.0, 7872.0, 12669.0, 13899.0, 16297.5, 17650.5, 20049.0, 25522.5, 12423.0, 18081.0, 21033.0, 21094.5, 24046.5, 27490.5, 37392.0, 20356.5, 31980.0, 38007.0, 45694.5, 30627.0, 0, 16974.0, 8917.5, 14944.5, 18511.5, 25461.0, 17835.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Santa Cruz", "r": "T", "p": "P3", "md": [6068.0, 6845.0, 7178.0, 9324.0, 12802.0, 4736.0, 7622.0, 8362.0, 9805.0, 10619.0, 12062.0, 15355.0, 7474.0, 10878.0, 12654.0, 12691.0, 14467.0, 16539.0, 22496.0, 12247.0, 19240.0, 22866.0, 27491.0, 18426.0, 0, 10212.0, 5365.0, 8991.0, 11137.0, 15318.0, 10730.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "BH Centro (MG)", "r": "R", "p": "P3", "md": [3608.0, 4070.0, 4268.0, 5544.0, 7612.0, 2816.0, 4532.0, 4972.0, 5830.0, 6314.0, 7172.0, 9130.0, 4444.0, 6468.0, 7524.0, 7546.0, 8602.0, 9834.0, 13376.0, 7282.0, 11440.0, 13596.0, 16346.0, 10956.0, 0, 6072.0, 3190.0, 5346.0, 6622.0, 9108.0, 6380.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Shop Mooca Plaza (SP)", "r": "R", "p": "P3", "md": [5576.0, 6290.0, 6596.0, 8568.0, 11764.0, 4352.0, 7004.0, 7684.0, 9010.0, 9758.0, 11084.0, 14110.0, 6868.0, 9996.0, 11628.0, 11662.0, 13294.0, 15198.0, 20672.0, 11254.0, 17680.0, 21012.0, 25262.0, 16932.0, 0, 9384.0, 4930.0, 8262.0, 10234.0, 14076.0, 9860.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Catete", "r": "R", "p": "P3", "md": [3772.0, 4255.0, 4462.0, 5796.0, 7958.0, 2944.0, 4738.0, 5198.0, 6095.0, 6601.0, 7498.0, 9545.0, 4646.0, 6762.0, 7866.0, 7889.0, 8993.0, 10281.0, 13984.0, 7613.0, 11960.0, 14214.0, 17089.0, 11454.0, 0, 6348.0, 3335.0, 5589.0, 6923.0, 9522.0, 6670.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Ilha Plaza", "r": "T", "p": "P3", "md": [5576.0, 6290.0, 6596.0, 8568.0, 11764.0, 4352.0, 7004.0, 7684.0, 9010.0, 9758.0, 11084.0, 14110.0, 6868.0, 9996.0, 11628.0, 11662.0, 13294.0, 15198.0, 20672.0, 11254.0, 17680.0, 21012.0, 25262.0, 16932.0, 0, 9384.0, 4930.0, 8262.0, 10234.0, 14076.0, 9860.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "São Gonçalo", "r": "R", "p": "P3", "md": [5740.0, 6475.0, 6790.0, 8820.0, 12110.0, 4480.0, 7210.0, 7910.0, 9275.0, 10045.0, 11410.0, 14525.0, 7070.0, 10290.0, 11970.0, 12005.0, 13685.0, 15645.0, 21280.0, 11585.0, 18200.0, 21630.0, 26005.0, 17430.0, 0, 9660.0, 5075.0, 8505.0, 10535.0, 14490.0, 10150.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Downtown", "r": "T", "p": "P3", "md": [4182.0, 4717.5, 4947.0, 6426.0, 8823.0, 3264.0, 5253.0, 5763.0, 6757.5, 7318.5, 8313.0, 10582.5, 5151.0, 7497.0, 8721.0, 8746.5, 9970.5, 11398.5, 15504.0, 8440.5, 13260.0, 15759.0, 18946.5, 12699.0, 0, 7038.0, 3697.5, 6196.5, 7675.5, 10557.0, 7395.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Nova Iguaçu SH", "r": "M", "p": "P2", "md": [7052.0, 7955.0, 8342.0, 10836.0, 14878.0, 5504.0, 8858.0, 9718.0, 11395.0, 12341.0, 14018.0, 17845.0, 8686.0, 12642.0, 14706.0, 14749.0, 16813.0, 19221.0, 26144.0, 14233.0, 22360.0, 26574.0, 31949.0, 21414.0, 0, 11868.0, 6235.0, 10449.0, 12943.0, 17802.0, 12470.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Bangu", "r": "T", "p": "P3", "md": [4428.0, 4995.0, 5238.0, 6804.0, 9342.0, 3456.0, 5562.0, 6102.0, 7155.0, 7749.0, 8802.0, 11205.0, 5454.0, 7938.0, 9234.0, 9261.0, 10557.0, 12069.0, 16416.0, 8937.0, 14040.0, 16686.0, 20061.0, 13446.0, 0, 7452.0, 3915.0, 6561.0, 8127.0, 11178.0, 7830.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "São Gonçalo SH", "r": "R", "p": "P3", "md": [4264.0, 4810.0, 5044.0, 6552.0, 8996.0, 3328.0, 5356.0, 5876.0, 6890.0, 7462.0, 8476.0, 10790.0, 5252.0, 7644.0, 8892.0, 8918.0, 10166.0, 11622.0, 15808.0, 8606.0, 13520.0, 16068.0, 19318.0, 12948.0, 0, 7176.0, 3770.0, 6318.0, 7826.0, 10764.0, 7540.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Centro", "r": "R", "p": "P3", "md": [4264.0, 4810.0, 5044.0, 6552.0, 8996.0, 3328.0, 5356.0, 5876.0, 6890.0, 7462.0, 8476.0, 10790.0, 5252.0, 7644.0, 8892.0, 8918.0, 10166.0, 11622.0, 15808.0, 8606.0, 13520.0, 16068.0, 19318.0, 12948.0, 0, 7176.0, 3770.0, 6318.0, 7826.0, 10764.0, 7540.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Porto Velho", "r": "T", "p": "P3", "md": [4100.0, 4625.0, 4850.0, 6300.0, 8650.0, 3200.0, 5150.0, 5650.0, 6625.0, 7175.0, 8150.0, 10375.0, 5050.0, 7350.0, 8550.0, 8575.0, 9775.0, 11175.0, 15200.0, 8275.0, 13000.0, 15450.0, 18575.0, 12450.0, 0, 6900.0, 3625.0, 6075.0, 7525.0, 10350.0, 7250.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Itaboraí", "r": "R", "p": "P3", "md": [3772.0, 4255.0, 4462.0, 5796.0, 7958.0, 2944.0, 4738.0, 5198.0, 6095.0, 6601.0, 7498.0, 9545.0, 4646.0, 6762.0, 7866.0, 7889.0, 8993.0, 10281.0, 13984.0, 7613.0, 11960.0, 14214.0, 17089.0, 11454.0, 0, 6348.0, 3335.0, 5589.0, 6923.0, 9522.0, 6670.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}, {"n": "Centro (Alfândega)", "r": "R", "p": "P3", "md": [3280.0, 3700.0, 3880.0, 5040.0, 6920.0, 2560.0, 4120.0, 4520.0, 5300.0, 5740.0, 6520.0, 8300.0, 4040.0, 5880.0, 6840.0, 6860.0, 7820.0, 8940.0, 12160.0, 6620.0, 10400.0, 12360.0, 14860.0, 9960.0, 0, 5520.0, 2900.0, 4860.0, 6020.0, 8280.0, 5800.0], "vd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vm": 0}]},$=function(i){return document.getElementById(i)},per=null,gr='P1';
- var PER={S1:{a:1,b:6,t:'Semana 1 · 01 a 06/12',pr:{P1:300,P2:300,P3:300}},S2:{a:7,b:13,t:'Semana 2 · 07 a 13/12',pr:{P1:400,P2:400,P3:400}},
-  S3:{a:14,b:24,t:'Semana 3 · 14 a 24/12',pr:{P1:500,P2:500,P3:500}},S4:{a:26,b:31,t:'Semana 4 · 26 a 31/12',pr:{P1:350,P2:350,P3:350}},
-  MES:{a:1,b:31,t:'Prêmio do mês · 01 a 31/12',pr:{P1:8000,P2:5000,P3:3000}}};
- var hoje=new Date(),dh=(hoje.getMonth()===11)?hoje.getDate():(hoje.getMonth()<11?1:31);
- function atual(){for(var k in PER)if(k!=='MES'&&dh>=PER[k].a&&dh<=PER[k].b)return k;return dh===25?'S4':'MES'}
- function pct(x){return (x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'}
- function pinta(){var P=PER[per];
-  document.querySelectorAll('#nc-per button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===per)});
-  document.querySelectorAll('#nc-gr button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===gr)});
-  $('nc-pv').textContent='R$ '+P.pr[gr].toLocaleString('pt-BR');$('nc-pl').textContent=(per==='MES'?'1º lugar do grupo, com a cota batida':'melhor % da meta do grupo')+' · '+P.t;
-  var rest=Math.max(0,P.b-Math.max(dh,P.a)+(dh<P.a?1:dh<=P.b?1:0));if(dh>P.b)rest=0;
-  $('nc-dias').textContent=dh<P.a?'Começa em '+String(P.a).padStart(2,'0')+'/12':rest===0?'Encerrada':rest===1?'Último dia!':'Faltam '+rest+' dias';
-  var ls=C.lojas.filter(function(l){return l.p===gr}).map(function(l){var v=0,m=0,mm=0;for(var d=P.a;d<=P.b;d++){m+=l.md[d-1]||0;v+=l.vd[d-1]||0}
-    for(var d2=1;d2<=31;d2++)mm+=l.md[d2-1]||0;return{l:l,v:v,m:m,pc:m?v/m:0,cota:per==='MES'&&l.vm>=mm&&mm>0}});
-  ls.sort(function(a,b){return b.pc-a.pc||b.v-a.v});
-  if(!ls.some(function(x){return x.v>0})){$('nc-rank').innerHTML='<div class="nc-vazio">O ranking começa com a primeira venda do período.</div>'+lista(ls,true);return}
-  $('nc-rank').innerHTML=lista(ls,false)}
- function lista(ls,zero){return ls.map(function(x,i){return '<div class="nc-r'+(x.l.r==='R'?' me':'')+'" style="animation-delay:'+Math.min(i,14)*35+'ms"><div class="p">'+(zero?'–':(i+1)+'º')+'</div><div class="n">'+x.l.n+'<small>'+({R:'Regional Ramon',T:'Regional Tuanne',M:'Regional Mandu'}[x.l.r]||'')+'</small>'+(x.cota?'<span class="nc-ok">Cota batida</span>':'')+'</div><div class="s">'+(zero?'':pct(x.pc))+'</div></div>'}).join('')}
- document.querySelectorAll('#nc-per button').forEach(function(b){b.onclick=function(){per=b.getAttribute('data-k');pinta()}});
- document.querySelectorAll('#nc-gr button').forEach(function(b){b.onclick=function(){gr=b.getAttribute('data-k');pinta()}});
- function aba(x){$('nc-ini').classList.toggle('on',x==='ini');$('nc-btn').classList.toggle('on',x==='cor');$('nc').classList.toggle('on',x==='cor');
-  if(x==='ini'){var nh=$('nh');if(nh){nh.classList.remove('off');var v=$('nh-volta');if(v)v.style.display='none'}}}
- $('nc-btn').onclick=function(){if(!per)per=atual();var g=C.lojas.filter(function(l){return l.r==='R'})[0];aba('cor');pinta();$('nc').scrollTop=0};
- $('nc-ini').onclick=function(){aba('ini')};
-})();
-</script>
-<!-- CORRIDAS Natal das Águias - fim -->
+<!-- APP Natal das Águias v2 - fim -->
 <!-- POPUP COMO INSTALAR (Natal das Águias) - início -->
 <style>
 #nda-btn{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:9998;display:flex;align-items:center;gap:6px;
