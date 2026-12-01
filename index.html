@@ -807,7 +807,7 @@ html.pin-ok #pinbar{display:flex}
  function minhaLoja(){var c=document.documentElement.dataset.minhaLoja,b=document.getElementById('pinbar');if(!c||!b)return;if(!ULT){pegaVivo().catch(function(){});return}
    var x=ULT.lojas.filter(function(l){return l.c===c})[0],s=document.getElementById('pb-hoje');
    if(!s){s=document.createElement('span');s.id='pb-hoje';s.style.cssText='flex-basis:100%;order:9;font-size:13px;color:#cfc3ac';b.appendChild(s)}
-   s.innerHTML=x?'Venda de hoje: <b>'+rs(x.venda)+'</b> · '+x.at+' atendimentos · atualizado às '+ULT.atualizado:''}
+   s.innerHTML=x?'Venda de hoje: <b>R$ '+Math.round(x.venda).toLocaleString('pt-BR')+'</b> · '+x.at+' atendimentos · atualizado às '+ULT.atualizado:''}
  function vivo(){pegaVivo().then(function(V){
    $('nh-at').textContent='Atualizado às '+V.atualizado;var ls=(V.lojas||[]).filter(function(l){return gv==='*'||l.reg===gv}).sort(function(a,b){return b.venda-a.venda});
    $('nh-hojesub').textContent='atualizado às '+V.atualizado;
