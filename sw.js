@@ -1,4 +1,4 @@
-const C='aguias-v20261202084035';
+const C='aguias-v20261202084306';
 const SHELL=['./manifest.webmanifest','./icone-192.png','./icone-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

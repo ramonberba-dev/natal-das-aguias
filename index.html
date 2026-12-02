@@ -1073,7 +1073,7 @@ html.na-print #na-sh{padding-bottom:24px!important}
   else if(sh==='vend'){var modo=shOpt.modo||'ontem',esc=shOpt.esc||(eu()?'loja':'grupo');
    /* 01/12 (Ramon): vendedores atualizam no DIA SEGUINTE. Fonte: Sistema Corporativo (bate com o BI: erro médio 0,2% em nov/26), coletado às 7h30 */
    var di=Math.max(1,DH-1),dOnt=String(di).padStart(2,'0')+'/12';
-   h=topo('Ranking de vendedores',modo==='ontem'?'Vendas de ontem · '+dOnt:'Mês de dezembro até ontem','Sistema Corporativo · atualiza todo dia de manhã');
+   h=topo('Ranking de vendedores',modo==='ontem'?'Vendas de ontem · '+dOnt:'Mês de dezembro até ontem','Linx Reshop (venda física, sem Omni) · atualiza todo dia de manhã');
    h+=chips('modo',[['ontem','Ontem'],['mes','Mês']],modo)+chips('esc',(eu()?[['loja','Minha loja']]:[]).concat([['grupo',NOME[g]]]),esc);
    var cods=esc==='loja'&&eu()?[eu()]:doGrupo(g).map(function(l){return l.c}),todos=[],algum=false;
    cods.forEach(function(c){var f=A.vend&&A.vend[c];if(!f)return;algum=true;f.forEach(function(x){if(x.g)return;var d=x.d||[],dm=x.dm||[],m=0,mt=0;
