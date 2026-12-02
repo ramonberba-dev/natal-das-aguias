@@ -967,17 +967,22 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
   GR.forEach(function(G){var ls=A.lojas.filter(function(l){return l.p===G.k});
    var premio=quem==='ger'?(per==='MES'?G.mes:P.ger):(per==='MES'?null:P.ven);
    var regra=quem==='ger'?(per==='MES'?'Gerente 1º lugar geral do grupo · condicionante: loja com a cota batida':'Melhor gerente do grupo (% sobre a meta)')
-     :(per==='MES'?'Sem prêmio mensal para vendedores (só acompanhamento)':per==='S4'?'Vendedor com mais boletas de R$ 249,90 ou mais':'Melhor vendedor do grupo (% sobre a meta)');
+     :(per==='MES'?'Sem prêmio mensal para vendedores (só acompanhamento)':per==='S4'?'Vendedor com mais boletas de R$ 249,90 ou mais':'Melhor vendedor da melhor loja do grupo');
    h+='<div class="na-grp"><div class="hd"><div class="k">'+G.f+' · '+ls.length+' lojas</div><div class="g">'+G.n+' – <span>Lojas próprias</span></div></div>'+
     '<div class="pr"><b>'+(premio?brl(premio):'—')+'</b><small>'+regra+'</small></div><div class="ls">';
-   if(quem==='ger'){var r=ls.map(function(l){var v=0,m=0,mm=0;for(var d=P.a;d<=P.b;d++){v+=l.vd[d-1]||0;m+=l.md[d-1]||0}for(var d2=0;d2<31;d2++)mm+=l.md[d2]||0;
+   var r=ls.map(function(l){var v=0,m=0,mm=0;for(var d=P.a;d<=P.b;d++){v+=l.vd[d-1]||0;m+=l.md[d-1]||0}for(var d2=0;d2<31;d2++)mm+=l.md[d2]||0;
       return{l:l,v:v,m:m,p:m?v/m:0,cota:per==='MES'&&mm>0&&l.v>=mm}}).sort(function(a,b){return b.p-a.p||b.v-a.v});
-    var algo=r.some(function(x){return x.v>0});
+   var algo=r.some(function(x){return x.v>0});
+   if(quem==='ger'){
     h+=r.map(function(x,i){return linha(algo?i:null,x.l.n+' '+x.l.num,NOME[x.l.r],algo?pf(x.p):'',algo?mil(x.v):'',x.l.c===eu(),x.cota?'<span class="na-ok">Cota batida</span>':'')}).join('')}
    else{if(per==='S4'){h+='<div class="na-vz">O número de boletas por vendedor ainda não vem do sistema. Este ranking entra quando a fonte for ligada.</div>'}
-    else{var vs=[];ls.forEach(function(l){var d=vendLoja(l.c);if(!d)return;d.ls.forEach(function(x){if(x.g||!x.d)return;var v=0,m=0;for(var k=P.a;k<=P.b;k++){v+=x.d[k-1]||0;m+=(x.dm||[])[k-1]||0}if(m>0||v>0)vs.push({n:x.n,l:l,v:v,m:m,p:m?v/m:0})})});
-     vs.sort(function(a,b){return b.p-a.p||b.v-a.v});var top=vs.filter(function(x){return x.v>0}).slice(0,10);
-     h+=top.length?top.map(function(x,i){return linha(i,x.n,x.l.n+' '+x.l.num+' · '+CURTO[x.l.r],pf(x.p),mil(x.v),x.l.c===eu())}).join(''):'<div class="na-vz">'+(vs.length?'Ainda sem vendas no período.':'Aguardando a venda por vendedor do Jarbas.')+'</div>'}}
+    else{/* 01/12 (Ramon): ganha o melhor vendedor (maior venda no período) da MELHOR LOJA do grupo (maior % da meta no período) */
+     if(!algo){h+='<div class="na-vz">A melhor loja do grupo aparece com a primeira venda do período.</div>'}
+     else{var ml=r[0],d=vendLoja(ml.l.c),vs=[];
+      h+='<div class="na-sub" style="margin:2px 4px 8px">Melhor loja do grupo: <b style="color:#ffd77a">'+ml.l.n+' '+ml.l.num+'</b> · '+pf(ml.p)+' da meta · '+NOME[ml.l.r]+'</div>';
+      if(d)d.ls.forEach(function(x){if(x.g||!x.d)return;var v=0;for(var k=P.a;k<=P.b;k++)v+=x.d[k-1]||0;if(v>0)vs.push({n:x.n,v:v})});
+      vs.sort(function(a,b){return b.v-a.v});
+      h+=vs.length?vs.map(function(x,i){return linha(i,x.n,i===0?'<span class="na-ok">Lidera o prêmio</span>':'',mil(x.v),'',ml.l.c===eu()&&i===0)}).join(''):'<div class="na-vz">'+(d?'Ainda sem venda por vendedor no período.':'Aguardando a venda por vendedor desta loja.')+'</div>'}}}
    h+='</div></div>'});
   return h}
  /* ---------- ranking de vendedores dentro da página da loja ---------- */
