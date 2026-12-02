@@ -880,7 +880,7 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
  <div id="na-dia"></div>
  <div class="na-col" id="na-col"></div>
  <button class="na-btn ouro" id="na-hoje">Venda de hoje · lojas<small id="na-hojesub">ao vivo</small></button>
- <button class="na-btn esc" id="na-vhoje">Vendedores de hoje<small id="na-vhojesub">quem mais vendeu hoje</small></button>
+ <button class="na-btn esc" id="na-vhoje">Vendedores de ontem<small id="na-vhojesub">ranking fechado do dia anterior</small></button>
  <div class="na-gh"><h3 id="na-gt">Lojas<small id="na-gs"></small></h3><div class="pc" id="na-gp"></div></div>
  <div class="na-gbar"><i id="na-gb"></i></div>
  <div class="na-tiles" id="na-tiles"></div>
@@ -988,7 +988,7 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
  function pegaVivo(){return post('natal').then(function(j){if(!j||!j.parcial||!j.parcial.lojas)throw 0;VIVO=j.parcial;$('na-hojesub').textContent='atualizado às '+VIVO.hora;pintaDia();return VIVO})}
  function pegaVend(){return post('natalVend').then(function(j){if(j&&j.vend&&j.vend.lojas){VEND=j.vend;return VEND}throw 0})}
  /* vendedores: ao vivo do Jarbas; se ainda não houver, o arquivo do painel (do dia anterior) */
- function vendLoja(c){if(VEND&&VEND.lojas[c])return {vivo:true,ls:VEND.lojas[c]};var f=A.vend&&A.vend[c];return f?{vivo:f.some(function(x){return x.h!=null}),ls:f,hora:A.vend_hora}:null}
+ function vendLoja(c){var f=A.vend&&A.vend[c];return f?{vivo:false,ls:f}:null}
  /* ---------- folhas ---------- */
  function fechaSh(){sh=null;$('na-sh').classList.remove('on');document.querySelectorAll('#na-bar .at button').forEach(function(b){b.classList.remove('on')})}
  function abreSh(k,opt){sh=k;shOpt=opt||{};$('na-sh').classList.add('on');$('na-sh').scrollTop=0;
@@ -1006,18 +1006,18 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
     h+=ls.map(function(x,i){var m=x.l.md[DH-1]||0,p=m?x.v/m:0;   /* 01/12 (Ramon): pavio da diária de cada loja */
      var pv='<div class="na-mpv'+(p>=1?' ok':'')+'"><i style="--w:'+Math.min(100,p*100)+'%;animation-delay:'+Math.min(i,16)*40+'ms"></i></div><div class="na-mpt"><b style="color:'+cor(p)+'">'+(m?Math.round(p*100)+'%':'—')+'</b> da diária'+(m?' de '+mil(m):'')+(p>=1?' · <b style="color:#43d17a">batida ✓</b>':'')+'</div>';
      return linha(i,x.l.n+' '+x.l.num,(g==='*'?NOME[x.l.r]+' · ':'')+x.at+' atendimentos',mil(x.v),'',x.l.c===eu(),pv)}).join('')}}
-  else if(sh==='vend'){var modo=shOpt.modo||'hoje',esc=shOpt.esc||(eu()?'loja':'grupo');
-   var hv=VEND?'ao vivo (Jarbas)':(A.vend_hora?'Sistema Corporativo, atualizado às '+A.vend_hora:'');h=topo('Ranking de vendedores',modo==='hoje'?'Vendas de hoje':'Mês de dezembro',hv);
-   h+=chips('modo',[['hoje','Hoje'],['mes','Mês']],modo)+chips('esc',(eu()?[['loja','Minha loja']]:[]).concat([['grupo',NOME[g]]]),esc);
-   var cods=esc==='loja'&&eu()?[eu()]:doGrupo(g).map(function(l){return l.c}),todos=[],algum=false,vivo=false;
-   cods.forEach(function(c){var d=vendLoja(c);if(!d)return;algum=true;vivo=vivo||d.vivo;d.ls.forEach(function(x){if(x.g)return;var hj=d.vivo?x.h:null;
-    var m=x.m!=null?x.m:(x.d||[]).reduce(function(s,v){return s+(v||0)},0),mt=x.mt!=null?x.mt:(x.dm||[]).reduce(function(s,v){return s+(v||0)},0);
-    todos.push({n:x.n,c:c,h:hj,m:m,mt:mt})})});
-   if(!algum)h+='<div class="na-vz">A venda por vendedor aparece aqui assim que o Jarbas atualizar o ranking de vendedores (Sistema Corporativo).</div>';
-   else if(modo==='hoje'&&!vivo)h+='<div class="na-vz">A venda de hoje por vendedor ainda não chegou. Veja o mês enquanto isso.</div>';
-   else{var L=todos.filter(function(x){return modo==='hoje'?x.h>0:x.m>0}).sort(function(a,b){return modo==='hoje'?b.h-a.h:((b.mt?b.m/b.mt:0)-(a.mt?a.m/a.mt:0)||b.m-a.m)}).slice(0,60);
-    if(!L.length)h+='<div class="na-vz">Ainda sem vendas '+(modo==='hoje'?'hoje':'no mês')+'.</div>';
-    h+=L.map(function(x,i){var l=POR[x.c]||{n:x.c,num:''};return linha(i,x.n,l.n+' '+l.num,modo==='hoje'?mil(x.h):pf(x.mt?x.m/x.mt:null),modo==='hoje'?'':mil(x.m),x.c===eu())}).join('')}}
+  else if(sh==='vend'){var modo=shOpt.modo||'ontem',esc=shOpt.esc||(eu()?'loja':'grupo');
+   /* 01/12 (Ramon): vendedores atualizam no DIA SEGUINTE. Fonte: Sistema Corporativo (bate com o BI: erro médio 0,2% em nov/26), coletado às 7h30 */
+   var di=Math.max(1,DH-1),dOnt=String(di).padStart(2,'0')+'/12';
+   h=topo('Ranking de vendedores',modo==='ontem'?'Vendas de ontem · '+dOnt:'Mês de dezembro até ontem','Sistema Corporativo · atualiza todo dia de manhã');
+   h+=chips('modo',[['ontem','Ontem'],['mes','Mês']],modo)+chips('esc',(eu()?[['loja','Minha loja']]:[]).concat([['grupo',NOME[g]]]),esc);
+   var cods=esc==='loja'&&eu()?[eu()]:doGrupo(g).map(function(l){return l.c}),todos=[],algum=false;
+   cods.forEach(function(c){var f=A.vend&&A.vend[c];if(!f)return;algum=true;f.forEach(function(x){if(x.g)return;var d=x.d||[],dm=x.dm||[],m=0,mt=0;
+    for(var k=0;k<di&&k<d.length;k++){m+=d[k]||0;mt+=dm[k]||0}todos.push({n:x.n,c:c,o:d[di-1]||0,m:m,mt:mt})})});
+   if(!algum)h+='<div class="na-vz">A venda por vendedor aparece aqui depois da coleta da manhã (Sistema Corporativo).</div>';
+   else{var L=todos.filter(function(x){return modo==='ontem'?x.o>0:x.m>0}).sort(function(a,b){return modo==='ontem'?b.o-a.o:((b.mt?b.m/b.mt:0)-(a.mt?a.m/a.mt:0)||b.m-a.m)}).slice(0,60);
+    if(!L.length)h+='<div class="na-vz">Ainda sem vendas '+(modo==='ontem'?'ontem':'no mês')+'.</div>';
+    h+=L.map(function(x,i){var l=POR[x.c]||{n:x.c,num:''};return linha(i,x.n,l.n+' '+l.num,modo==='ontem'?mil(x.o):pf(x.mt?x.m/x.mt:null),modo==='ontem'?'':mil(x.m),x.c===eu())}).join('')}}
   else if(sh==='cor'){h=corrida()}
   else if(sh==='loja'){h=lojaView(shOpt.c)}
   el.innerHTML=h;if(sh==='loja'){anexaCards(shOpt.c);anima(el)}}
@@ -1146,7 +1146,7 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
   if((t=e.target.closest('#na-sh [data-per]'))){shOpt.per=t.getAttribute('data-per');pintaSh();return}
  });
  $('na-hoje').onclick=function(){abreSh('hoje');pegaVivo().then(function(){if(sh==='hoje')pintaSh()}).catch(function(){if(sh==='hoje')$('na-sh').innerHTML=topo('Ao vivo','Venda de hoje','')+'<div class="na-vz">A venda de hoje aparece aqui a partir das 10h.</div>'})};
- $('na-vhoje').onclick=function(){abreSh('vend',{modo:'hoje'});pegaVend().then(function(){if(sh==='vend')pintaSh()}).catch(function(){})};
+ $('na-vhoje').onclick=function(){abreSh('vend',{modo:'ontem'})};
  /* ---------- puxar para baixo = atualizar NA TELA ATUAL (01/12, Ramon): não recarrega a página, não volta para a abertura ---------- */
  var ptr=$('na-ptr'),ptrY=null,ptrD=0,ptrOcupado=false;
  function alvoScroll(){if($('na-sh').classList.contains('on'))return $('na-sh');if(!$('nh').classList.contains('off'))return $('nh');return document.scrollingElement||document.documentElement}
