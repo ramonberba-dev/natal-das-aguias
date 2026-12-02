@@ -769,6 +769,7 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
 @keyframes na-acende{from{width:0}}
 html.na-print #na-bar,html.na-print #nda-btn,html.na-print #na-ptr,html.na-print .na-x,html.na-print #na-voltar,html.na-print .na-chips{display:none!important}
 html.na-print #na-sh{padding-bottom:24px!important}
+.na-mpv.big{height:10px;margin:10px 0 6px}.na-mpv.big i::after{width:18px;height:18px;margin-top:-9px;right:-9px}
 .na-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .na-cc{background:#121110;border:1px solid #2c2820;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .na-cc .n{font:700 36px/1 "Rajdhani",sans-serif;color:#ffd77a}.na-cc .t{font-size:13.5px;color:#cfc3ac;line-height:1.25}.na-cc .t b{color:#fff;display:block;font-size:15px}
@@ -959,6 +960,13 @@ html.na-print #na-sh{padding-bottom:24px!important}
   ls.forEach(function(l){var m=l.md[DH-1]||0;meta+=m;var x=VIVO&&VIVO.lojas[l.c];if(x)v+=x.v;if(h!=null)esp+=m*fracHora(l,h)});
   if(!meta){box.innerHTML='';return}
   var p=v/meta,rit=esp>0?v/esp:null,tit=me?me.n+' '+me.num:NOME[g];
+  /* 01/12 (Ramon): VENDA DE ONTEM acima da venda de hoje, com pavio e % da diária de ontem */
+  var dO=DH-1,ov=0,om=0,ont='';if(dO>=1){ls.forEach(function(l){ov+=l.vd[dO-1]||0;om+=l.md[dO-1]||0});
+   if(om){var op=ov/om,tx=String(dO).padStart(2,'0')+'/12';
+    ont='<div class="na-dc"><div class="t"><b>Venda de ontem</b><small>'+tit+' · '+tx+'</small></div>'+
+     '<div class="val">'+brl(ov)+' <small>de '+brl(om)+'</small></div>'+
+     '<div class="na-mpv big'+(op>=1?' ok':'')+'"><i style="--w:'+Math.min(100,op*100)+'%"></i></div>'+
+     '<div class="na-mpt" style="font-size:14px"><b style="color:'+cor(op)+';font:700 22px Rajdhani,sans-serif">'+pf(op)+'</b> da diária'+(op>=1?' · <b style="color:#43d17a">DIÁRIA BATIDA ✓</b>':' · faltaram '+brl(om-ov))+'</div></div>'}}
   var W=300,pth='M4 40 C 40 10, 70 60, 105 34 S 170 12, 200 38 S 262 58, 296 30';
   var h1='<div class="na-dc"><div class="t"><b>Venda de hoje</b><small>'+tit+(VIVO?' · '+VIVO.hora:'')+'</small></div>'+
    '<div class="val">'+brl(v)+' <small>de '+brl(meta)+'</small></div>'+
@@ -977,7 +985,7 @@ html.na-print #na-sh{padding-bottom:24px!important}
    '<text x="12" y="90" fill="#8f8471" font-size="10">0</text><text x="66" y="11" fill="#8f8471" font-size="10">75%</text><text x="128" y="90" fill="#8f8471" font-size="10">150%</text></svg>'+
    '<div class="tx"><b style="color:'+cor(rit)+'">'+(rit==null?'—':pf(rit))+'</b><span>Ritmo do dia'+(rit==null?'':rit>=1?': acima do esperado para este horário':': abaixo do esperado para este horário')+'</span>'+
    '<span style="font-size:11px;color:#8f8471">'+(A.ritmo?'referência: dezembros anteriores':'referência provisória (horário da loja)')+'</span></div></div></div>';
-  box.innerHTML=h1;
+  box.innerHTML=ont+h1;
   var q=$('na-qm'),L=q.getTotalLength(),pp=Math.min(1,p);q.style.strokeDasharray=L;q.style.strokeDashoffset=L;q.getBoundingClientRect();
   var t0=null,fx=$('na-fx'),pc=$('na-pvp');function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1800);k=1-Math.pow(1-k,3);var cur=pp*k;q.style.strokeDashoffset=L*(1-cur);
    var pt=q.getPointAtLength(L*cur);fx.setAttribute('cx',pt.x);fx.setAttribute('cy',pt.y);pc.textContent=(p*k*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f);
