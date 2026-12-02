@@ -1001,8 +1001,8 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
    h=topo('Ranking lojas',NOME[g],o.length+' lojas · '+LBL)+o.map(function(l,i){return linha(i,l.n+' '+l.num,g==='*'?NOME[l.r]:'',pf(pc(l)),mil(l.v),l.c===eu())}).join('')}
   else if(sh==='hoje'){h=topo('Ao vivo','Venda de hoje',NOME[g]+(VIVO?' · atualizado às '+VIVO.hora:''));
    if(!VIVO)h+='<div class="na-vz">Carregando a venda de hoje…</div>';
-   else{var ls=doGrupo(g).map(function(l){var x=VIVO.lojas[l.c]||{v:0,at:0};return{l:l,v:x.v,at:x.at}}).sort(function(a,b){return b.v-a.v});
-    var tot=ls.reduce(function(s,x){return s+x.v},0);h+='<div class="na-sub">Total: <b style="color:#ffd77a">'+brl(tot)+'</b> · atualiza de 30 em 30 min</div>';
+   else{var ls=doGrupo(g).map(function(l){var x=VIVO.lojas[l.c]||{v:0,at:0},m=l.md[DH-1]||0;return{l:l,v:x.v,at:x.at,p:m?x.v/m:-1}}).sort(function(a,b){return b.p-a.p||b.v-a.v}); /* 01/12 (Ramon): ranking pelo % da diária */
+    var tot=ls.reduce(function(s,x){return s+x.v},0);h+='<div class="na-sub">Total: <b style="color:#ffd77a">'+brl(tot)+'</b> · ordem pelo % da diária · atualiza de 30 em 30 min</div>';
     h+=ls.map(function(x,i){var m=x.l.md[DH-1]||0,p=m?x.v/m:0;   /* 01/12 (Ramon): pavio da diária de cada loja */
      var pv='<div class="na-mpv'+(p>=1?' ok':'')+'"><i style="--w:'+Math.min(100,p*100)+'%;animation-delay:'+Math.min(i,16)*40+'ms"></i></div><div class="na-mpt"><b style="color:'+cor(p)+'">'+(m?Math.round(p*100)+'%':'—')+'</b> da diária'+(m?' de '+mil(m):'')+(p>=1?' · <b style="color:#43d17a">batida ✓</b>':'')+'</div>';
      return linha(i,x.l.n+' '+x.l.num,(g==='*'?NOME[x.l.r]+' · ':'')+x.at+' atendimentos',mil(x.v),'',x.l.c===eu(),pv)}).join('')}}
