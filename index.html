@@ -708,7 +708,7 @@ html.pin-bloq body{overflow:hidden}
  box.addEventListener('submit',e=>{e.preventDefault();if(tela.classList.contains('sai'))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){entra();return}
   tela.classList.add('sai');setTimeout(()=>{entra();tela.classList.remove('sai')},950)});
- H.classList.add('pin-bloq');particulas();
+ if(new URLSearchParams(location.search).get('print')){entra()}else{H.classList.add('pin-bloq');particulas()}   /* modo print: sem abertura */
  /* 01/12 (Ramon): toda vez que entrar no app passa pela abertura. Ao voltar para o app depois de 1 min fora, recarrega (abertura + dados novos). */
  let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now()}else if(saiu&&Date.now()-saiu>60000){location.hash='';location.reload()}});
  addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
@@ -767,6 +767,8 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
 .na-mpv.ok i{background:linear-gradient(90deg,#1f6b4a,#2fbf71 70%,#b6ffd5)}.na-mpv.ok i::after{background:radial-gradient(circle,#fff 0,#b6ffd5 35%,rgba(47,191,113,0) 70%)}
 .na-mpt{font-size:12.5px;color:#b9ad97}
 @keyframes na-acende{from{width:0}}
+html.na-print #na-bar,html.na-print #nda-btn,html.na-print #na-ptr,html.na-print .na-x,html.na-print #na-voltar,html.na-print .na-chips{display:none!important}
+html.na-print #na-sh{padding-bottom:24px!important}
 .na-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .na-cc{background:#121110;border:1px solid #2c2820;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .na-cc .n{font:700 36px/1 "Rajdhani",sans-serif;color:#ffd77a}.na-cc .t{font-size:13.5px;color:#cfc3ac;line-height:1.25}.na-cc .t b{color:#fff;display:block;font-size:15px}
@@ -997,8 +999,16 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
  function chips(nome,opts,atual){return '<div class="na-chips">'+opts.map(function(o){return '<button data-'+nome+'="'+o[0]+'" class="'+(o[0]===atual?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'}
  function linha(i,nome,sub,val,vsub,me,extra){return '<div class="na-r'+(me?' eu':'')+'" style="animation-delay:'+Math.min(i,16)*25+'ms"><div class="p">'+(i==null?'–':(i+1)+'º')+'</div><div class="n">'+nome+(sub?'<small>'+sub+'</small>':'')+(extra||'')+'</div><div class="s">'+val+(vsub?'<small>'+vsub+'</small>':'')+'</div></div>'}
  function pintaSh(){var el=$('na-sh'),h='';
-  if(sh==='lojas'){var o=ordena(doGrupo(g));
-   h=topo('Ranking lojas',NOME[g],o.length+' lojas · '+LBL)+o.map(function(l,i){return linha(i,l.n+' '+l.num,g==='*'?NOME[l.r]:'',pf(pc(l)),mil(l.v),l.c===eu())}).join('')}
+  if(sh==='lojas'){var modoL=shOpt.modo||'mes';
+   /* 01/12 (Ramon): ranking do DIA ANTERIOR (% da diária de ontem) e do MÊS (% da meta até ontem) */
+   if(modoL==='ontem'){var dO=Math.max(1,DH-1),tx=String(dO).padStart(2,'0')+'/12';
+    var oo=doGrupo(g).map(function(l){var m=l.md[dO-1]||0,v=l.vd[dO-1]||0;return{l:l,v:v,m:m,p:m?v/m:-1}}).sort(function(a,b){return b.p-a.p||b.v-a.v});
+    var tv=oo.reduce(function(s,x){return s+x.v},0),tm=oo.reduce(function(s,x){return s+x.m},0);
+    h=topo('Ranking do dia',NOME[g]+' · '+tx,'Diária de ontem: '+mil(tv)+' de '+mil(tm)+' · '+pf(tm?tv/tm:null))+chips('modoL',[['ontem','Ontem'],['mes','Mês']],'ontem');
+    var bat=oo.filter(function(x){return x.p>=1}).length;h+='<div class="na-sub">'+bat+' de '+oo.length+' lojas bateram a diária de '+tx+'</div>';
+    h+=oo.map(function(x,i){var pp=x.p<0?null:x.p;return linha(i,x.l.n+' '+x.l.num,(g==='*'?NOME[x.l.r]+' · ':'')+'diária '+mil(x.m),pf(pp),mil(x.v),x.l.c===eu(),'<div class="na-mpv'+(pp>=1?' ok':'')+'"><i style="--w:'+Math.min(100,(pp||0)*100)+'%"></i></div>'+(pp>=1?'<span class="na-ok">Diária batida</span>':''))}).join('')}
+   else{var o=ordena(doGrupo(g));
+    h=topo('Ranking do mês',NOME[g],o.length+' lojas · '+LBL)+chips('modoL',[['ontem','Ontem'],['mes','Mês']],'mes')+o.map(function(l,i){var x=pc(l);return linha(i,l.n+' '+l.num,(g==='*'?NOME[l.r]+' · ':'')+mil(l.v)+' de '+mil(PER?l.mp:l.mm),pf(x),'',l.c===eu(),'<div class="na-mpv'+(x>=1?' ok':'')+'"><i style="--w:'+Math.min(100,(x||0)*100)+'%"></i></div>')}).join('')}}
   else if(sh==='hoje'){h=topo('Ao vivo','Venda de hoje',NOME[g]+(VIVO?' · atualizado às '+VIVO.hora:''));
    if(!VIVO)h+='<div class="na-vz">Carregando a venda de hoje…</div>';
    else{var ls=doGrupo(g).map(function(l){var x=VIVO.lojas[l.c]||{v:0,at:0},m=l.md[DH-1]||0;return{l:l,v:x.v,at:x.at,p:m?x.v/m:-1}}).sort(function(a,b){return b.p-a.p||b.v-a.v}); /* 01/12 (Ramon): ranking pelo % da diária */
@@ -1140,6 +1150,7 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
   if((t=e.target.closest('#na-bar .rg button'))){g=t.getAttribute('data-g');if(sh&&sh!=='cor'){$('nh').classList.remove('off');$('na-voltar').classList.remove('on');pinta();pintaSh()}else inicio();return}
   if((t=e.target.closest('#na-bar .at button'))){var k=t.getAttribute('data-sh');if(sh===k){fechaSh();return}abreSh(k);if(k==='vend'||k==='cor')pegaVend().then(function(){if(sh===k)pintaSh()}).catch(function(){});return}
   if((t=e.target.closest('[data-fecha]'))){fechaSh();return}
+  if((t=e.target.closest('#na-sh [data-modoL]'))){shOpt.modo=t.getAttribute('data-modoL');pintaSh();return}
   if((t=e.target.closest('#na-sh [data-modo]'))){shOpt.modo=t.getAttribute('data-modo');pintaSh();return}
   if((t=e.target.closest('#na-sh [data-esc]'))){shOpt.esc=t.getAttribute('data-esc');pintaSh();return}
   if((t=e.target.closest('#na-sh [data-quem]'))){shOpt.quem=t.getAttribute('data-quem');pintaSh();return}
@@ -1170,6 +1181,10 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
  setInterval(function(){pegaVivo().then(function(){if(sh==='hoje')pintaSh()}).catch(function(){})},5*60*1000);
  pegaVivo().catch(function(){});pegaVend().catch(function(){});
  var me0=POR[eu()];if(me0)g=me0.r;pinta();
+ /* 01/12 (Ramon): modo PRINT para o post do Tropa: ?print=ontem|mes|corrida[&g=R|T|M|*] abre a tela direto, sem abertura e sem barras */
+ var PQ=new URLSearchParams(location.search),PR=PQ.get('print');
+ if(PR){H.classList.add('na-print');if(PQ.get('g'))g=PQ.get('g');pinta();
+  if(PR==='corrida')abreSh('cor',{quem:PQ.get('quem')||'ger'});else abreSh('lojas',{modo:PR==='ontem'?'ontem':'mes'});}
 })();
 </script>
 <!-- APP Natal das Águias v2 - fim -->
