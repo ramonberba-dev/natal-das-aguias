@@ -785,7 +785,8 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
 #na-bar .at{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:7px}
 #na-bar .at button{min-height:44px;border-radius:12px;border:1.5px solid #3a3220;background:#15171b;color:#f6efe2;font:700 14px "Inter",sans-serif;padding:0 4px}
 #na-bar .at button.on{background:#2a2112;border-color:#f2b544;color:#ffd77a}
-#na-bar .rg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#na-bar .rg{display:grid;grid-template-columns:1.05fr repeat(4,1fr);gap:6px}
+#na-bar .rg button.ini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#1b1710;border:1.5px solid #f2b544;color:#ffd77a;font-size:12px;letter-spacing:.3px}
 #na-bar .rg button{min-height:46px;border-radius:12px;border:0;background:#121316;color:#cfc3ac;font:700 16px "Rajdhani","Segoe UI",sans-serif;letter-spacing:.6px;text-transform:uppercase}
 #na-bar .rg button.on{background:linear-gradient(180deg,#f2b544,#d69a2c);color:#160f05}
 #na-voltar{position:fixed;left:12px;top:calc(10px + env(safe-area-inset-top));z-index:9690;display:none;border:1.5px solid #f2b544;background:rgba(7,8,10,.92);color:#ffd77a;border-radius:999px;
@@ -865,7 +866,7 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
 <button id="na-voltar">‹ Início</button>
 <div id="na-bar">
  <div class="at"><button data-sh="lojas">🏆 Ranking lojas</button><button data-sh="vend">👥 Vendedores</button><button data-sh="cor">🏁 Corrida</button></div>
- <div class="rg"><button data-g="*">Rede</button><button data-g="R" class="on">Ramon</button><button data-g="M">Mandu</button><button data-g="T">Tuanne</button></div>
+ <div class="rg"><button class="ini" id="na-ini" aria-label="Início"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span></button><button data-g="*">Rede</button><button data-g="R" class="on">Ramon</button><button data-g="M">Mandu</button><button data-g="T">Tuanne</button></div>
 </div>
 <script>
 (function(){
@@ -1096,6 +1097,7 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
  /* ---------- eventos ---------- */
  document.addEventListener('click',function(e){var t;
   if((t=e.target.closest('#na-tiles [data-loja]'))){abreLoja(t.getAttribute('data-loja'));return}
+  if((t=e.target.closest('#na-ini'))){inicio();scrollTo(0,0);return}
   if((t=e.target.closest('#na-bar .rg button'))){g=t.getAttribute('data-g');if(sh&&sh!=='cor'){$('nh').classList.remove('off');$('na-voltar').classList.remove('on');pinta();pintaSh()}else inicio();return}
   if((t=e.target.closest('#na-bar .at button'))){var k=t.getAttribute('data-sh');if(sh===k){fechaSh();return}abreSh(k);if(k==='vend'||k==='cor')pegaVend().then(function(){if(sh===k)pintaSh()}).catch(function(){});return}
   if((t=e.target.closest('[data-fecha]'))){fechaSh();return}
