@@ -770,6 +770,15 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
 html.na-print #na-bar,html.na-print #nda-btn,html.na-print #na-ptr,html.na-print .na-x,html.na-print #na-voltar,html.na-print .na-chips{display:none!important}
 html.na-print #na-sh{padding-bottom:24px!important}
 .na-mpv.big{height:10px;margin:10px 0 6px}.na-mpv.big i::after{width:18px;height:18px;margin-top:-9px;right:-9px}
+.na-r.desafio{border:2px solid #f2b544;background:linear-gradient(110deg,#2a1d06,#4a3410 40%,#2a1d06 60%,#1b1408);background-size:250% 100%;
+ animation:na-ouro 2.6s linear infinite,na-in .3s ease both;box-shadow:0 0 0 1px rgba(255,215,122,.35),0 0 22px rgba(242,181,68,.45)}
+.na-des{display:inline-block;margin-top:5px;font:700 13px "Rajdhani",sans-serif;letter-spacing:1.5px;color:#160f05;border-radius:9px;padding:3px 10px;
+ background:linear-gradient(100deg,#c98a1c,#ffe9b0 25%,#fff 32%,#f2b544 45%,#c98a1c 65%,#ffe9b0 85%,#f2b544);background-size:250% 100%;animation:na-ouro 2.2s linear infinite,na-pulsa 1.4s ease-in-out infinite}
+.na-dsf{background:linear-gradient(135deg,#2a1d06,#120e08);border:2px solid #f2b544;border-radius:18px;padding:12px 14px;margin:0 0 12px;box-shadow:0 0 24px rgba(242,181,68,.25)}
+.na-dsf .t{font:700 16px "Rajdhani",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#ffd77a}.na-dsf .v{font:700 32px/1.1 "Rajdhani",sans-serif;color:#fff}
+.na-dsf .s{font-size:13px;color:#cfc3ac}.na-dsf.ok{animation:na-ouro 2.6s linear infinite;background:linear-gradient(110deg,#2a1d06,#4a3410 40%,#2a1d06 60%,#1b1408);background-size:250% 100%}
+@keyframes na-ouro{to{background-position:-250% 0}}
+@keyframes na-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .na-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .na-cc{background:#121110;border:1px solid #2c2820;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .na-cc .n{font:700 36px/1 "Rajdhani",sans-serif;color:#ffd77a}.na-cc .t{font-size:13.5px;color:#cfc3ac;line-height:1.25}.na-cc .t b{color:#fff;display:block;font-size:15px}
@@ -908,6 +917,7 @@ html.na-print #na-sh{padding-bottom:24px!important}
  function cor(x){return x==null?'#8f8471':x>=1?'#2fbf71':x>=.9?'#f2b544':x>=.8?'#f08a3c':'#e0393e'}
  /* % da loja: meta do período (até ontem) quando já há dias apurados; senão, meta do mês */
  var PER=A.lojas.some(function(l){return l.mp>0});
+ var DESAFIO=1.15;   /* 01/12 (Ramon): diária desafio = diária + 15% */
  function pc(l){return PER?(l.mp?l.v/l.mp:null):(l.mm?l.v/l.mm:null)}
  function soma(ls){var v=0,m=0,mm=0;ls.forEach(function(l){v+=l.v;m+=l.mp;mm+=l.mm});return{v:v,mp:m,mm:mm}}
  function pcs(s){return PER?(s.mp?s.v/s.mp:null):(s.mm?s.v/s.mm:null)}
@@ -1014,7 +1024,9 @@ html.na-print #na-sh{padding-bottom:24px!important}
     var tv=oo.reduce(function(s,x){return s+x.v},0),tm=oo.reduce(function(s,x){return s+x.m},0);
     h=topo('Ranking do dia',NOME[g]+' · '+tx,'Diária de ontem: '+mil(tv)+' de '+mil(tm)+' · '+pf(tm?tv/tm:null))+chips('modoL',[['ontem','Ontem'],['mes','Mês']],'ontem');
     var bat=oo.filter(function(x){return x.p>=1}).length;h+='<div class="na-sub">'+bat+' de '+oo.length+' lojas bateram a diária de '+tx+'</div>';
-    h+=oo.map(function(x,i){var pp=x.p<0?null:x.p;return linha(i,x.l.n+' '+x.l.num,(g==='*'?NOME[x.l.r]+' · ':'')+'diária '+mil(x.m),pf(pp),mil(x.v),x.l.c===eu(),'<div class="na-mpv'+(pp>=1?' ok':'')+'"><i style="--w:'+Math.min(100,(pp||0)*100)+'%"></i></div>'+(pp>=1?'<span class="na-ok">Diária batida</span>':''))}).join('')}
+    var nDes=oo.filter(function(x){return x.m&&x.v>=x.m*DESAFIO}).length;if(nDes)h+='<div class="na-sub" style="color:#ffd77a">🏆 '+nDes+' '+(nDes>1?'lojas bateram':'loja bateu')+' a DIÁRIA DESAFIO (+15%)</div>';
+    h+=oo.map(function(x,i){var pp=x.p<0?null:x.p,des=x.m&&x.v>=x.m*DESAFIO;var row=linha(i,x.l.n+' '+x.l.num,(g==='*'?NOME[x.l.r]+' · ':'')+'diária '+mil(x.m),pf(pp),mil(x.v),x.l.c===eu(),'<div class="na-mpv'+(pp>=1?' ok':'')+'"><i style="--w:'+Math.min(100,(pp||0)*100)+'%"></i></div>'+(des?'<span class="na-des">✦ DIÁRIA DESAFIO BATIDA ✦</span>':pp>=1?'<span class="na-ok">Diária batida</span>':''));
+     return des?row.replace('class="na-r','class="na-r desafio'):row}).join('')}
    else{var o=ordena(doGrupo(g));
     h=topo('Ranking do mês',NOME[g],o.length+' lojas · '+LBL)+chips('modoL',[['ontem','Ontem'],['mes','Mês']],'mes')+o.map(function(l,i){var x=pc(l);return linha(i,l.n+' '+l.num,(g==='*'?NOME[l.r]+' · ':'')+mil(l.v)+' de '+mil(PER?l.mp:l.mm),pf(x),'',l.c===eu(),'<div class="na-mpv'+(x>=1?' ok':'')+'"><i style="--w:'+Math.min(100,(x||0)*100)+'%"></i></div>')}).join('')}}
   else if(sh==='hoje'){h=topo('Ao vivo','Venda de hoje',NOME[g]+(VIVO?' · atualizado às '+VIVO.hora:''));
@@ -1054,6 +1066,9 @@ html.na-print #na-sh{padding-bottom:24px!important}
    else{var d=hj;while(d<31&&cum(l,d+1)<=l.v)d++;var prox=d+1;
     if(prox<=31)k.push(['Já cobre a meta até '+ddmm(d),'<b>'+brl(Math.max(0,cum(l,prox)-l.v-vendeu))+'</b>','para cobrir também '+ddmm(prox)]);
     else k.push(['Meta do mês','<b style="color:#43d17a">batida</b>','agora é aumentar a vantagem'])}}
+  if(hj<=31&&(l.md[hj-1]||0)){var dm=l.md[hj-1],dd=dm*DESAFIO,vd=vh?vh.v:0,pd=vd/dd;
+   h+='<div class="na-dsf'+(vd>=dd?' ok':'')+'"><div class="t">🏆 Diária desafio de hoje</div><div class="v">'+brl(dd)+'</div><div class="s">diária '+brl(dm)+' + 15%'+(vh?' · vendeu '+brl(vd)+' ('+pf(pd)+')':'')+'</div>'+
+    '<div class="na-mpv big'+(vd>=dd?' ok':'')+'"><i style="--w:'+Math.min(100,pd*100)+'%"></i></div>'+(vd>=dd?'<div class="na-des">✦ DIÁRIA DESAFIO BATIDA ✦</div>':'<div class="s">faltam '+brl(Math.max(0,dd-vd))+' para o desafio</div>')+'</div>'}
   var rest=Math.max(1,31-dia);if(l.mm>l.v)k.push(['Por dia até 31/12 para a meta do mês','<b>'+brl((l.mm-l.v)/rest)+'</b>',rest+' dias, contando hoje']);
   h+='<div class="na-kk">'+k.map(function(z){return '<div class="na-k1"><div class="t">'+z[0]+'</div><div class="v">'+z[1]+'</div><div class="s">'+z[2]+'</div></div>'}).join('')+'</div>';
   h+='<div class="na-an"><h3>O que fazer</h3><ul>'+analise(l,gap).map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
