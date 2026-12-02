@@ -1109,6 +1109,10 @@ html.na-print #na-sh{padding-bottom:24px!important}
    h=topo('Ranking de vendedores',modo==='ontem'?'Vendas de ontem · '+dOnt:'Mês de dezembro até ontem','Linx Reshop (venda física, sem Omni) · atualiza todo dia de manhã');
    h+=chips('modo',[['ontem','Ontem'],['mes','Mês']],modo)+chips('esc',(eu()?[['loja','Minha loja']]:[]).concat([['grupo',NOME[g]]]),esc);
    var cods=esc==='loja'&&eu()?[eu()]:doGrupo(g).map(function(l){return l.c}),todos=[],algum=false;
+   /* 02/12 (Ramon): loja cuja soma dos vendedores de ontem ainda não chega a 70% da venda do BI = fonte não fechou: fica fora e aparece no aviso */
+   var pendV=[];cods=cods.filter(function(c){var f=A.vend&&A.vend[c],l=POR[c];if(!f||!l)return true;var sv=0;f.forEach(function(x){sv+=(x.d||[])[di-1]||0});var bi=l.vd[di-1]||0;
+    if(bi>0&&sv<bi*.7){pendV.push(l.n+' '+l.num);return false}return true});
+   if(pendV.length)h+='<div class="na-vz" style="margin-bottom:8px">'+pendV.length+' loja'+(pendV.length>1?'s':'')+' ainda sem a venda de ontem por vendedor (a fonte atualiza mais tarde): '+pendV.join(', ')+'.</div>';
    cods.forEach(function(c){var f=A.vend&&A.vend[c];if(!f)return;algum=true;f.forEach(function(x){if(x.g)return;var d=x.d||[],dm=x.dm||[],m=0,mt=0;
     for(var k=0;k<di&&k<d.length;k++){m+=d[k]||0;mt+=dm[k]||0}todos.push({n:x.n,c:c,o:d[di-1]||0,m:m,mt:mt})})});
    if(!algum)h+='<div class="na-vz">A venda por vendedor aparece aqui depois da coleta da manhã (Sistema Corporativo).</div>';
