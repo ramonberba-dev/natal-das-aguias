@@ -761,6 +761,12 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
 #na-ptr i{width:16px;height:16px;border-radius:50%;border:2.5px solid #f2b544;border-top-color:transparent}
 #na-ptr.gira i{animation:na-gira .7s linear infinite}
 @keyframes na-gira{to{transform:rotate(360deg)}}
+.na-mpv{position:relative;height:7px;margin:8px 0 3px;border-radius:9px;background:repeating-linear-gradient(90deg,#3a3328 0 5px,transparent 5px 8px)}
+.na-mpv i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:9px;background:linear-gradient(90deg,#7a2a10,#e0393e 70%,#ffd77a);box-shadow:0 0 8px rgba(242,181,68,.7);animation:na-acende 1.6s cubic-bezier(.2,.8,.2,1) both}
+.na-mpv i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffd77a 35%,rgba(224,57,62,0) 70%);animation:na-fa .3s ease-in-out infinite alternate}
+.na-mpv.ok i{background:linear-gradient(90deg,#1f6b4a,#2fbf71 70%,#b6ffd5)}.na-mpv.ok i::after{background:radial-gradient(circle,#fff 0,#b6ffd5 35%,rgba(47,191,113,0) 70%)}
+.na-mpt{font-size:12.5px;color:#b9ad97}
+@keyframes na-acende{from{width:0}}
 .na-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .na-cc{background:#121110;border:1px solid #2c2820;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .na-cc .n{font:700 36px/1 "Rajdhani",sans-serif;color:#ffd77a}.na-cc .t{font-size:13.5px;color:#cfc3ac;line-height:1.25}.na-cc .t b{color:#fff;display:block;font-size:15px}
@@ -997,7 +1003,9 @@ html,body{overscroll-behavior-y:contain}#nh,#na-sh{overscroll-behavior:contain}
    if(!VIVO)h+='<div class="na-vz">Carregando a venda de hoje…</div>';
    else{var ls=doGrupo(g).map(function(l){var x=VIVO.lojas[l.c]||{v:0,at:0};return{l:l,v:x.v,at:x.at}}).sort(function(a,b){return b.v-a.v});
     var tot=ls.reduce(function(s,x){return s+x.v},0);h+='<div class="na-sub">Total: <b style="color:#ffd77a">'+brl(tot)+'</b> · atualiza de 30 em 30 min</div>';
-    h+=ls.map(function(x,i){return linha(i,x.l.n+' '+x.l.num,(g==='*'?NOME[x.l.r]+' · ':'')+x.at+' atendimentos',mil(x.v),'',x.l.c===eu())}).join('')}}
+    h+=ls.map(function(x,i){var m=x.l.md[DH-1]||0,p=m?x.v/m:0;   /* 01/12 (Ramon): pavio da diária de cada loja */
+     var pv='<div class="na-mpv'+(p>=1?' ok':'')+'"><i style="--w:'+Math.min(100,p*100)+'%;animation-delay:'+Math.min(i,16)*40+'ms"></i></div><div class="na-mpt"><b style="color:'+cor(p)+'">'+(m?Math.round(p*100)+'%':'—')+'</b> da diária'+(m?' de '+mil(m):'')+(p>=1?' · <b style="color:#43d17a">batida ✓</b>':'')+'</div>';
+     return linha(i,x.l.n+' '+x.l.num,(g==='*'?NOME[x.l.r]+' · ':'')+x.at+' atendimentos',mil(x.v),'',x.l.c===eu(),pv)}).join('')}}
   else if(sh==='vend'){var modo=shOpt.modo||'hoje',esc=shOpt.esc||(eu()?'loja':'grupo');
    var hv=VEND?'ao vivo (Jarbas)':(A.vend_hora?'Sistema Corporativo, atualizado às '+A.vend_hora:'');h=topo('Ranking de vendedores',modo==='hoje'?'Vendas de hoje':'Mês de dezembro',hv);
    h+=chips('modo',[['hoje','Hoje'],['mes','Mês']],modo)+chips('esc',(eu()?[['loja','Minha loja']]:[]).concat([['grupo',NOME[g]]]),esc);
