@@ -835,6 +835,18 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
 .na-cd .s{font-size:10.5px;font-weight:700}
 .na-hist tr.dz th,.na-hist tr.dz td{background:linear-gradient(90deg,#3a2a10,#1b1710);border-bottom:2px solid #f2b544;color:#ffd77a}
 .na-hist tr.dz td{text-align:left}.na-hist tr.dz td b{font:700 24px "Rajdhani",sans-serif;color:#fff}.na-hist tr.dz small{font-size:12px}
+.na-eg{margin-bottom:10px}
+.na-eh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 4px;border-bottom:1px solid #3a3220;margin-bottom:6px}
+.na-eh b{font:700 17px "Rajdhani",sans-serif;text-transform:uppercase;color:#ffd77a}.na-eh span{font-size:12.5px;color:#b9ad97;text-align:right}
+.na-es{display:grid;grid-template-columns:52px 1fr 78px 64px;align-items:center;gap:8px;background:#1a1815;border:1.5px solid #2c2820;border-radius:12px;padding:8px 10px;margin-bottom:5px}
+.na-es .dd b{display:block;font:700 22px/1 "Rajdhani",sans-serif;color:#fff}.na-es .dd span{font-size:12px;color:#b9ad97}
+.na-es .br{height:8px;border-radius:9px;background:#2a2620;overflow:hidden}.na-es .br i{display:block;height:100%;border-radius:9px;background:#8f8471}
+.na-es .vv{text-align:right}.na-es .vv b{display:block;font:700 19px/1.05 "Rajdhani",sans-serif;color:#fff}.na-es .vv small{font-size:11.5px;color:#b9ad97}
+.na-es .pp{text-align:right}.na-es .pp b{display:block;font:700 18px/1.05 "Rajdhani",sans-serif}.na-es .pp small{font-size:11.5px;font-weight:700}
+.na-es.ok{border-color:#2fbf71;background:#11301f}.na-es.ok .br i{background:#2fbf71}.na-es.ok .pp b{color:#43d17a}
+.na-es.no{border-color:#e0393e;background:#2a1214}.na-es.no .br i{background:#e0393e}.na-es.no .pp b{color:#ff6b6f}
+.na-es.hj{border:2px solid #f2b544;background:#2a2112}.na-es.hj .br i{background:#f2b544}.na-es.hj .pp b{color:#ffd77a}
+.na-es.fu{opacity:.7}.na-es.fe{opacity:.45;grid-template-columns:52px 1fr}.na-es.fe .mid{font-size:14px;color:#b9ad97}
 .na-kk{display:grid;gap:8px;margin:4px 0 12px}
 .na-k1{background:#121110;border:1px solid #2c2820;border-radius:16px;padding:11px 14px}
 .na-k1 .t{font-size:13.5px;color:#cfc3ac}.na-k1 .v{font:700 30px/1.1 "Rajdhani",sans-serif;margin:2px 0}.na-k1 .s{font-size:12.5px;color:#9d9280}
@@ -1053,17 +1065,22 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
    if(/^Mapa da mina/.test(t)){var k=cd.cloneNode(true);k.classList.add('na-cl');box.appendChild(k)}})}
  /* 01/12 (Ramon): calendário de diárias próprio do app, grande e legível no celular */
  function kf(v){return v>=1000?(v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'k':Math.round(v).toString()}
- function calendario(l){var temData=false,dia=A.dia||0,DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],ini=new Date(2026,11,1).getDay(),h='',bat=0,apur=0;
-  for(var i=0;i<ini;i++)h+='<div class="na-cd vz"></div>';
-  for(var d=1;d<=31;d++){var m=l.md[d-1]||0,v=l.vd[d-1]||0,cls='',lin='';
-   if(!m){cls='fe';lin='<div class="m">fechada</div>'}
-   else if(d<=dia){apur++;var ok=v>=m;if(ok)bat++;cls=ok?'ok':'no';var zs=sss(l,d,v);if(zs&&zs.data)temData=true;lin='<div class="m">meta '+kf(m)+'</div><div class="v">'+kf(v)+'</div><div class="p">'+Math.round(v/m*100)+'%</div>'+(zs?'<div class="s">'+sssTxt(zs).replace('SSS ','')+'</div>':'')}
-   else if(d===dia+1){var vv=VIVO&&VIVO.lojas[l.c]?VIVO.lojas[l.c].v:0;cls='hj'+(vv>=m?' ok':'');lin='<div class="m">meta '+kf(m)+'</div><div class="v">'+(vv?kf(vv):'—')+'</div><div class="p">'+(vv>=m?'batida':'hoje')+'</div>'}
-   else lin='<div class="m">meta</div><div class="v f">'+kf(m)+'</div>';
-   h+='<div class="na-cd '+cls+'"><div class="d">'+d+'</div>'+lin+'</div>'}
-  return '<div class="na-cal"><h3>Calendário de diárias</h3><div class="na-sub" style="margin:0 0 8px">'+(apur?bat+' de '+apur+' dias com a diária batida':'Dezembro · meta de cada dia')+'</div>'+
-   '<div class="na-cg">'+DIAS.map(function(x){return '<div class="na-cw">'+x+'</div>'}).join('')+h+'</div>'+
-   '<div class="na-sub" style="margin:8px 2px 0;font-size:12px">Abaixo do %: SSS do dia, comparado com o mesmo dia da semana de 2025'+(temData?'. * De 23 a 31/12 a comparação é com a mesma data de 2025 (Natal e Ano Novo).':'.')+'</div></div>'}
+ /* 01/12 (Ramon): calendário de diárias em ESCADA (um dia embaixo do outro), agrupado pelas semanas da corrida, legível no celular */
+ function calendario(l){var dia=A.dia||0,DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],bat=0,apur=0,temData=false,out='';
+  var GRUPOS=[['Semana 1',1,6],['Semana 2',7,13],['Semana 3',14,24],['Natal',25,25],['Semana 4',26,31]];
+  GRUPOS.forEach(function(G){var sv=0,sm=0,rows='';
+   for(var d=G[1];d<=G[2];d++){var m=l.md[d-1]||0,v=l.vd[d-1]||0,ds=DS[new Date(2026,11,d).getDay()],cls='',dir='',bar=0;
+    if(!m){rows+='<div class="na-es fe"><div class="dd"><b>'+String(d).padStart(2,'0')+'</b><span>'+ds+'</span></div><div class="mid">Loja fechada</div></div>';continue}
+    if(d<=dia){apur++;var ok=v>=m;if(ok)bat++;sv+=v;sm+=m;cls=ok?'ok':'no';bar=v/m;var zs=sss(l,d,v);if(zs&&zs.data)temData=true;
+     dir='<div class="vv"><b>'+kf(v)+'</b><small>de '+kf(m)+'</small></div><div class="pp"><b>'+Math.round(v/m*100)+'%</b>'+(zs?'<small>'+sssTxt(zs)+'</small>':'')+'</div>'}
+    else if(d===dia+1){var vv=VIVO&&VIVO.lojas[l.c]?VIVO.lojas[l.c].v:0;cls='hj'+(vv>=m?' ok':'');bar=m?vv/m:0;
+     dir='<div class="vv"><b>'+(vv?kf(vv):'—')+'</b><small>de '+kf(m)+'</small></div><div class="pp"><b>'+(vv>=m?'batida':'hoje')+'</b><small>'+(vv?Math.round(vv/m*100)+'%':'ao vivo')+'</small></div>'}
+    else{cls='fu';dir='<div class="vv"><b>'+kf(m)+'</b><small>meta</small></div><div class="pp"></div>'}
+    rows+='<div class="na-es '+cls+'"><div class="dd"><b>'+String(d).padStart(2,'0')+'</b><span>'+ds+'</span></div>'+
+     '<div class="mid"><div class="br"><i style="width:'+Math.min(100,bar*100)+'%"></i></div></div>'+dir+'</div>'}
+   out+='<div class="na-eg"><div class="na-eh"><b>'+G[0]+'</b><span>'+String(G[1]).padStart(2,'0')+(G[2]!==G[1]?' a '+String(G[2]).padStart(2,'0'):'')+'/12'+(sm?' · '+kf(sv)+' de '+kf(sm)+' · '+Math.round(sv/sm*100)+'%':'')+'</span></div>'+rows+'</div>'});
+  return '<div class="na-cal"><h3>Calendário de diárias</h3><div class="na-sub" style="margin:0 0 8px">'+(apur?bat+' de '+apur+' dias com a diária batida':'Dezembro · meta de cada dia')+'</div>'+out+
+   '<div class="na-sub" style="margin:8px 2px 0;font-size:12px">SSS = comparado com o mesmo dia da semana de 2025'+(temData?'. * De 23 a 31/12 a comparação é com a mesma data de 2025 (Natal e Ano Novo).':'.')+'</div></div>'}
  /* ---------- corrida (regras do Ramon, 01/12) ---------- */
  var SEM={S1:{a:1,b:6,t:'01/12 a 06/12',ger:300,ven:150},S2:{a:7,b:13,t:'07/12 a 13/12',ger:400,ven:200},S3:{a:14,b:24,t:'14/12 a 24/12',ger:500,ven:300},
   S4:{a:26,b:31,t:'26/12 a 31/12',ger:350,ven:200},MES:{a:1,b:31,t:'01/12 a 31/12'}};
